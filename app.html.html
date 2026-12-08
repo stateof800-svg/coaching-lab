@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SJK-j Coaching Lab - Pelinrakentaja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    /* Custom scrollbar SJK-j tumma/kulta */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #121215; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d97706; }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      #pitch-wrapper { box-shadow: none !important; border: 2px solid #000 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-zinc-950">
+
+  <!-- YLÄPALKKI (SJK-j Coaching Lab - Pelinrakentaja) -->
+  <header class="no-print sticky top-0 z-40 bg-zinc-950/95 backdrop-blur border-b border-amber-500/25 px-4 py-3 shadow-lg">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brändi & SJK-j Kilpilogo -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-zinc-900/90 border border-amber-500/40 p-1 shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0">
+          <!-- Tarkka SVG-vektoriversio toimitetusta SJK-logosta -->
+          <svg viewBox="0 0 100 108" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 14 Q50 3 90 14 L90 54 C90 80 50 102 50 102 C50 102 10 80 10 54 Z" fill="#18181b" />
+            <path d="M13.5 17 Q50 6.5 86.5 17 L86.5 53.5 C86.5 77.5 50 98 50 98 C50 98 13.5 77.5 13.5 53.5 Z" fill="#ffffff" />
+            <path d="M16.5 19.5 Q50 10 83.5 19.5 L83.5 53 C83.5 75 50 94.5 50 94.5 C50 94.5 16.5 75 16.5 53 Z" fill="#18181b" />
+            <path d="M19.5 22 Q50 13 80.5 22 L80.5 52.5 C80.5 72.5 50 91 50 91 C50 91 19.5 72.5 19.5 52.5 Z" fill="#b5a632" />
+            <text x="50" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="27" letter-spacing="1" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" fill="#18181b">SJK</text>
+            <g transform="translate(50, 68)">
+              <circle cx="0" cy="0" r="19" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+              <polygon points="0,-7 6.7,-2.2 4.1,5.7 -4.1,5.7 -6.7,-2.2" fill="#18181b" />
+              <polygon points="0,-19 5.5,-15.5 3.5,-11 -3.5,-11 -5.5,-15.5" fill="#18181b" />
+              <polygon points="18,-5.5 15.5,1 10.5,-1 10,-6.5 14.5,-10" fill="#18181b" />
+              <polygon points="-18,-5.5 -15.5,1 -10.5,-1 -10,-6.5 -14.5,-10" fill="#18181b" />
+              <polygon points="12.5,14 6.5,16.5 5.5,11 10,8 14.5,9.5" fill="#18181b" />
+              <polygon points="-12.5,14 -6.5,16.5 -5.5,11 -10,8 -14.5,9.5" fill="#18181b" />
+              <line x1="0" y1="-7" x2="0" y2="-11" stroke="#18181b" stroke-width="1.5" />
+              <line x1="6.7" y1="-2.2" x2="10.5" y2="-1" stroke="#18181b" stroke-width="1.5" />
+              <line x1="-6.7" y1="-2.2" x2="-10.5" y2="-1" stroke="#18181b" stroke-width="1.5" />
+              <line x1="4.1" y1="5.7" x2="5.5" y2="11" stroke="#18181b" stroke-width="1.5" />
+              <line x1="-4.1" y1="5.7" x2="-5.5" y2="11" stroke="#18181b" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
+            <span>SJK-j Coaching Lab - Pelinrakentaja</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">PRO</span>
+          </h1>
+          <p class="text-xs text-zinc-400">Harjoitepankki, kenttäpiirto &amp; treenikokonaisuudet</p>
+        </div>
+      </div>
+
+      <!-- Päätoiminnot -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-all-drills" onclick="openAllDrillsModal()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>📚</span>
+          <span>Kaikki harjoitteet</span>
+          <span id="total-drills-badge" class="ml-1 px-1.5 py-0.2 rounded-full text-[11px] bg-amber-500/20 text-amber-400 font-bold">0</span>
+        </button>
+
+        <button onclick="openAiModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-zinc-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition">
+          <span>✨</span>
+          <span>Luo tekoälyllä</span>
+        </button>
+
+        <button onclick="createNewBlankDrill()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-amber-400 border border-amber-500/40 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>➕</span>
+          <span>Uusi harjoite</span>
+        </button>
+
+        <button onclick="openShareModal()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>🔗</span>
+          <span>Jaa / Tulosta</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PÄÄSISÄLTÖ -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- VASEN PALSTA: KANSIOT (IKÄLUOKAT & TREENIPANKKI) -->
+    <aside class="no-print lg:col-span-3 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex flex-col gap-3 h-fit lg:max-h-[calc(100vh-125px)] lg:overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">Kansiot &amp; Ikäluokat</h2>
+        <button onclick="openNewFolderModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-xs font-semibold transition">
+          + Uusi kansio
+        </button>
+      </div>
+
+      <!-- Pikahaku sivupalkissa -->
+      <div class="relative">
+        <input id="sidebar-search" type="text" oninput="renderSidebar()" placeholder="Hae harjoitetta tai kansiota..." class="w-full bg-zinc-950 border border-zinc-800 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 outline-none transition" />
+      </div>
+
+      <!-- Kansiopolku / Puu -->
+      <div id="folder-tree" class="space-y-2"></div>
+
+      <!-- Varmuuskopiointi / Tuo JSON -->
+      <div class="pt-2 border-t border-zinc-800 flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+        <button onclick="exportAllData()" class="hover:text-amber-400 transition">⬇ Vie pankki (.json)</button>
+        <label class="hover:text-amber-400 cursor-pointer transition">
+          ⬆ Tuo (.json)
+          <input type="file" accept=".json" class="hidden" onchange="importJsonFile(event)" />
+        </label>
+      </div>
+    </aside>
+
+    <!-- KESKIPALSTA: KENTTÄPIIRTURI, VAIHEET & ANIMAATIO -->
+    <section class="lg:col-span-6 flex flex-col gap-3">
+
+      <!-- Harjoitteen otsikko & pikatoiminnot -->
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex-1 min-w-[200px]">
+          <div class="flex items-center gap-2 text-[11px] text-amber-400 font-semibold mb-0.5">
+            <span id="active-folder-breadcrumb">Harjoitepankki</span>
+            <span>•</span>
+            <span id="active-author-badge">SJK-j Harjoitepankki</span>
+          </div>
+          <input id="drill-title-input" type="text" onchange="updateDrillMeta('title', this.value)" class="w-full bg-transparent text-base sm:text-lg font-extrabold text-white focus:bg-zinc-950 focus:px-2 rounded-lg outline-none transition" value="Harjoite" />
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-1.5">
+          <button onclick="openCopyMoveModal()" title="Kopioi tai siirrä kansioon (esim. T2014 / P2016)" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition">
+            <span>📋</span>
+            <span>Kopioi kansioon</span>
+          </button>
+          <button onclick="requestDeleteActiveDrill()" title="Poista tämä harjoite" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-800/50 text-xs font-semibold flex items-center gap-1.5 transition">
+            <span>🗑</span>
+            <span>Poista</span>
+          </button>
+          <button onclick="saveCurrentState(true)" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>💾</span>
+            <span>Tallenna</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ANIMAATIO- & VAIHEOHJAIMET -->
+      <div class="no-print bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Play / Pause / Reset -->
+          <div class="flex items-center gap-2">
+            <button id="btn-play-toggle" onclick="toggleAnimation()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition">
+              <span id="play-icon">▶</span>
+              <span id="play-label">Toista animaatio</span>
+            </button>
+            <button onclick="stopAnimation()" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition">
+              ⏹ Alkuun
+            </button>
+          </div>
+
+          <!-- Nopeusvalitsin: Hidas / Normaali / Nopea -->
+          <div class="flex items-center gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+            <span class="text-[11px] text-zinc-400 px-2 font-medium">Nopeus:</span>
+            <button onclick="setAnimSpeed('slow')" id="speed-slow" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">Hidas</button>
+            <button onclick="setAnimSpeed('normal')" id="speed-normal" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-zinc-950 transition">Normaali</button>
+            <button onclick="setAnimSpeed('fast')" id="speed-fast" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">Nopea</button>
+          </div>
+        </div>
+
+        <!-- VAIHEIDEN HALLINTA -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+          <div id="step-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="addStep(true)" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-400 text-xs font-semibold transition" title="Luo uusi vaihe kopioimalla nykyiset sijainnit">
+              + Uusi vaihe
+            </button>
+            <button onclick="deleteCurrentStep()" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-red-950/70 text-zinc-400 hover:text-red-400 text-xs font-semibold transition" title="Poista nykyinen vaihe">
+              🗑
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KENTTÄ (CANVAS) -->
+      <div id="pitch-wrapper" class="relative w-full aspect-[16/10] bg-emerald-900 rounded-2xl overflow-hidden border-2 border-zinc-800 shadow-2xl select-none">
+        <canvas id="pitch-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+        <!-- Animaatio käynnissä -ilmaisin -->
+        <div id="anim-status-pill" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-zinc-950/85 border border-amber-500/50 text-amber-400 text-xs font-bold flex items-center gap-1.5 pointer-events-none">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span id="anim-step-indicator">Animaatio käynnissä</span>
+        </div>
+      </div>
+
+      <!-- PIIRTOTYÖKALUPALKKI (RAJATTOMASTI KOHTEITA & PELAAJAN TOIMINNOT) -->
+      <div class="no-print bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 space-y-3">
+        <!-- Rivi 1: Kentälle lisättävät kohteet -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">1. Lisää kohteita kentälle (klikkaa työkalua ja klikkaa kenttää)</span>
+            <span id="active-tool-label" class="text-xs font-bold text-amber-400">Valittu: Siirrä / Muokkaa</span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+            <button onclick="selectTool('select')" data-tool="select" class="tool-btn px-2 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-1 transition">
+              <span>✋</span><span>Siirrä</span>
+            </button>
+            <button onclick="selectTool('attacker')" data-tool="attacker" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span class="w-3 h-3 rounded-full bg-red-500 inline-block border border-white"></span><span>Hyökkääjä</span>
+            </button>
+            <button onclick="selectTool('defender')" data-tool="defender" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span class="w-3 h-3 rounded-full bg-sky-500 inline-block border border-white"></span><span>Puolustaja</span>
+            </button>
+            <button onclick="selectTool('joker')" data-tool="joker" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span class="w-3 h-3 rounded-full bg-amber-400 inline-block border border-zinc-950"></span><span>Jokeri</span>
+            </button>
+            <button onclick="selectTool('gk')" data-tool="gk" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span class="w-3 h-3 rounded-full bg-zinc-950 inline-block border border-amber-400"></span><span>Maalivahti</span>
+            </button>
+            <button onclick="selectTool('coach')" data-tool="coach" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span class="w-3 h-3 rounded-full bg-emerald-600 inline-block border border-amber-400"></span><span>Valmentaja (V)</span>
+            </button>
+            <button onclick="selectTool('ball')" data-tool="ball" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span>⚽</span><span>Pallo</span>
+            </button>
+            <button onclick="selectTool('goal_5x2')" data-tool="goal_5x2" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span>🥅</span><span>5x2 Maali</span>
+            </button>
+            <button onclick="selectTool('goal_mini')" data-tool="goal_mini" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span>📐</span><span>Pienmaali (Teku)</span>
+            </button>
+            <button onclick="selectTool('cone')" data-tool="cone" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span>🔺</span><span>Kartio</span>
+            </button>
+            <button onclick="selectTool('pole')" data-tool="pole" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span>📍</span><span>Tolppa / Keppi</span>
+            </button>
+            <button onclick="selectTool('dashed_line')" data-tool="dashed_line" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span>✂️</span><span>Katkoviiva (raja)</span>
+            </button>
+            <button onclick="selectTool('text_box')" data-tool="text_box" class="tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <span>🏷️</span><span>Tekstilaatikko</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Valitun tekstilaatikon pikamuokkaus (näkyy kun tekstilaatikko valittuna) -->
+        <div id="selected-text-editor" class="hidden pt-2 border-t border-zinc-800/80 flex items-center gap-2">
+          <span class="text-xs font-bold text-amber-400 shrink-0">Tekstilaatikon teksti:</span>
+          <input id="selected-text-input" type="text" oninput="updateSelectedTextLabel(this.value)" placeholder="esim. Alue A, Alue B, Vaihtoalue..." class="flex-1 bg-zinc-950 border border-amber-500/50 rounded-xl px-3 py-1.5 text-xs text-white outline-none" />
+        </div>
+
+        <!-- Rivi 2: Pelaajan toiminnot & Kohteen muokkaus -->
+        <div class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1">2. Pelaajan toiminnot (piirrä kentälle):</span>
+            <button onclick="selectTool('action_pass')" data-tool="action_pass" class="tool-btn px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold transition">
+              ➔ Syöttö
+            </button>
+            <button onclick="selectTool('action_dribble')" data-tool="action_dribble" class="tool-btn px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold transition">
+              〰 Kuljetus
+            </button>
+            <button onclick="selectTool('action_run')" data-tool="action_run" class="tool-btn px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold transition">
+              ⇢ Liike
+            </button>
+            <button onclick="selectTool('action_shot')" data-tool="action_shot" class="tool-btn px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold transition">
+              💥 Laukaus
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="rotateSelectedItem(-15)" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition" title="Käännä vasemmalle (tai käytä ← nuolinäppäintä)">
+              ↺ -15°
+            </button>
+            <button onclick="rotateSelectedItem(15)" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition" title="Käännä oikealle (tai käytä → nuolinäppäintä)">
+              ↻ +15°
+            </button>
+            <button onclick="deleteSelectedItem()" class="px-2.5 py-1.5 rounded-xl bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-800/50 text-xs font-semibold transition" title="Poista valittu kohde tai nuoli">
+              🗑 Poista valittu
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OIKEA PALSTA: HARJOITTEEN TIEDOT, KENTTÄPOHJA & VALMENNUSPOINTIT -->
+    <aside class="lg:col-span-3 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex flex-col gap-3 h-fit lg:max-h-[calc(100vh-125px)] lg:overflow-y-auto">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">Harjoitteen tiedot &amp; sisältö</h2>
+
+      <!-- Kenttäpohja ja ikäluokka -->
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Kenttäpohja</label>
+          <select id="pitch-type-select" onchange="updateDrillMeta('pitchType', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none focus:border-amber-500">
+            <option value="green_full">Vaakatason pelikenttä</option>
+            <option value="half_vertical">Puolikas kenttä (pystysuunta)</option>
+            <option value="full_vertical">Kokonainen kenttä (pystysuunta)</option>
+            <option value="zones_2">Kahden alueen kenttä (A &amp; B)</option>
+            <option value="zones_3">Kolmen alueen kenttä (A / K / M)</option>
+            <option value="box_m">Maalialue M korostettu</option>
+            <option value="lanes_2v1">2v1 kaista-alue (Alue 1 &amp; 2)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Ikäluokka / Taso</label>
+          <input id="drill-age-input" type="text" onchange="updateDrillMeta('ageGroup', this.value)" placeholder="esim. P2016 / T2014" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none focus:border-amber-500" />
+        </div>
+      </div>
+
+      <!-- Metatiedot (Kesto/Toistot, Pelaajat, Mitat, Maalit) -->
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Kesto / Toistot</label>
+          <input id="drill-duration-input" type="text" onchange="updateDrillMeta('duration', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-white outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Pelaajamäärä</label>
+          <input id="drill-players-input" type="text" onchange="updateDrillMeta('players', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-white outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Kentän mitat</label>
+          <input id="drill-dimensions-input" type="text" onchange="updateDrillMeta('dimensions', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-white outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Maalit / Tavoite</label>
+          <input id="drill-goals-input" type="text" onchange="updateDrillMeta('goals', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-white outline-none focus:border-amber-500" />
+        </div>
+      </div>
+
+      <!-- Vaiheen selite -->
+      <div>
+        <label class="block text-[11px] text-amber-400 font-semibold mb-1">Nykyisen vaiheen kuvaus</label>
+        <input id="step-note-input" type="text" onchange="updateCurrentStepNote(this.value)" placeholder="Mitä tässä vaiheessa tapahtuu?" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none focus:border-amber-500" />
+      </div>
+
+      <!-- Kuvaus & Säännöt -->
+      <div>
+        <label class="block text-[11px] text-zinc-400 mb-1">Harjoitteen kuvaus &amp; säännöt</label>
+        <textarea id="drill-desc-input" rows="5" onchange="updateDrillMeta('description', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-zinc-200 leading-relaxed outline-none focus:border-amber-500"></textarea>
+      </div>
+
+      <!-- Valmennuspointit / Sisältö -->
+      <div>
+        <label class="block text-[11px] text-zinc-400 mb-1">Valmennuspointit (Sisältö)</label>
+        <textarea id="drill-coaching-input" rows="5" onchange="updateDrillMeta('coachingPoints', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-zinc-200 leading-relaxed outline-none focus:border-amber-500"></textarea>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ALATUNNISTE (FOOTER) -->
+  <footer class="no-print mt-auto border-t border-zinc-800/80 bg-zinc-950 py-3 px-4">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-amber-500/15 border border-amber-500/40 text-[9px] font-black text-amber-400">SJK</span>
+        <span class="font-semibold text-zinc-300">SJK-j Coaching Lab - Pelinrakentaja</span>
+      </div>
+      <div class="font-bold text-amber-400 tracking-wide">
+        Created by Miika Rajamäki SJK-juniorit
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAALIT ================= -->
+
+  <!-- 1. KAIKKI HARJOITTEET -MODAALI -->
+  <div id="modal-all-drills" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Kaikki harjoitteet — SJK-j Harjoitepankki</h3>
+          <p class="text-xs text-zinc-400">Selaa kaikkia harjoitteita, avaa kentälle tai kopioi omaan ikäluokkakansioon</p>
+        </div>
+        <button onclick="closeModal('modal-all-drills')" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">Sulje ✕</button>
+      </div>
+      <div class="p-3 bg-zinc-950 border-b border-zinc-800 flex flex-wrap gap-2">
+        <input id="all-drills-search" type="text" oninput="renderAllDrillsGrid()" placeholder="Hae nimellä, teemalla (esim. 2v1, 1v2, maalinteko) tai ikäluokalla..." class="flex-1 min-w-[200px] bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500" />
+        <select id="all-drills-folder-filter" onchange="renderAllDrillsGrid()" class="bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500">
+          <option value="ALL">Kaikki kansiot</option>
+        </select>
+      </div>
+      <div id="all-drills-grid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- 2. KOPIOI / SIIRRÄ KANSIOON -MODAALI -->
+  <div id="modal-copy-move" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Kopioi tai siirrä harjoite</h3>
+        <button onclick="closeModal('modal-copy-move')" class="text-zinc-400 hover:text-white text-sm">✕</button>
+      </div>
+      <p class="text-xs text-zinc-400">Valitse kohdekansio (esim. oma ikäluokkakansio <strong class="text-amber-400">P2016</strong> tai <strong class="text-amber-400">T2014</strong>). Alkuperäinen harjoite säilyy pankissa koskemattomana, kun valitset <em>Kopioi</em>.</p>
+
+      <div>
+        <label class="block text-xs font-semibold text-zinc-300 mb-1">Kohdekansio</label>
+        <select id="target-folder-select" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-amber-500"></select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-zinc-300 mb-1">Harjoitteen nimi kopiossa</label>
+        <input id="copy-drill-new-name" type="text" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500" />
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="executeMoveDrill()" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition">Siirrä</button>
+        <button onclick="executeCopyDrill()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition">Kopioi kansioon</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. UUSI KANSIO (IKÄLUOKKA / TREENIKERTA) -MODAALI -->
+  <div id="modal-new-folder" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Luo uusi kansio (esim. P2016, T2014)</h3>
+        <button onclick="closeModal('modal-new-folder')" class="text-zinc-400 hover:text-white text-sm">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-zinc-300 mb-1">Kansion nimi</label>
+        <input id="new-folder-name" type="text" placeholder="esim. T2014 tai P2016 - Maalinteko" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-amber-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-zinc-300 mb-1">Yläkansio (valinnainen)</label>
+        <select id="new-folder-parent" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-amber-500">
+          <option value="">-- Päätaso (Uusi ikäluokka / pääkansio) --</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-new-folder')" class="px-3 py-2 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-300">Peruuta</button>
+        <button onclick="confirmCreateFolder()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold">Luo kansio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3B. MUOKKAA / POISTA KANSIO -MODAALI -->
+  <div id="modal-edit-folder" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Muokkaa kansiota</h3>
+        <button onclick="closeModal('modal-edit-folder')" class="text-zinc-400 hover:text-white text-sm">✕</button>
+      </div>
+      <input id="edit-folder-id" type="hidden" />
+      <div>
+        <label class="block text-xs font-semibold text-zinc-300 mb-1">Kansion uusi nimi</label>
+        <input id="edit-folder-name" type="text" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-amber-500" />
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-zinc-800">
+        <button onclick="confirmDeleteFolder()" class="px-3 py-2 rounded-xl bg-red-950/70 hover:bg-red-900 text-red-300 border border-red-800/50 text-xs font-semibold transition">
+          🗑 Poista kansio
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeModal('modal-edit-folder')" class="px-3 py-2 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-300">Peruuta</button>
+          <button onclick="confirmRenameFolder()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold">Tallenna nimi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3C. VAHVISTA HARJOITTEEN POISTO -MODAALI -->
+  <div id="modal-delete-drill" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-red-500/40 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <h3 class="text-base font-extrabold text-white">Poistetaanko harjoite?</h3>
+      <p class="text-xs text-zinc-300">Oletko varma, että haluat poistaa harjoitteen <strong id="delete-drill-name-label" class="text-amber-400"></strong> pysyvästi?</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-delete-drill')" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300">Peruuta</button>
+        <button onclick="confirmDeleteActiveDrill()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Kyllä, poista harjoite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. JAA VALMENTAJILLE & TULOSTA -MODAALI -->
+  <div id="modal-share" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Jaa harjoite valmentajille</h3>
+        <button onclick="closeModal('modal-share')" class="text-zinc-400 hover:text-white text-sm">✕</button>
+      </div>
+      <p class="text-xs text-zinc-400">Kopioi suora jakolinkki (sisältää koko harjoitteen kenttäpiirroksen, vaiheet ja animaation) ja lähetä se WhatsAppissa tai sähköpostilla toiselle SJK-j-valmentajalle.</p>
+
+      <div class="space-y-1.5">
+        <label class="block text-xs font-semibold text-amber-400">Suora jakolinkki harjoitteeseen</label>
+        <div class="flex gap-2">
+          <input id="share-link-input" type="text" readonly class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-zinc-300 outline-none" />
+          <button onclick="copyShareLink()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold shrink-0">Kopioi linkki</button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="downloadSingleDrillJson()" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold">
+          ⬇ Lataa harjoitetiedosto (.json)
+        </button>
+        <button onclick="closeModal('modal-share'); window.print();" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold">
+          🖨 Tulosta / Tallenna PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. TEKOÄLYAVUSTEINEN HARJOITUKSEN LUONTI -MODAALI -->
+  <div id="modal-ai" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-amber-500/40 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">✨</span>
+          <h3 class="text-base font-extrabold text-white">Tekoälyavusteinen harjoituksen luonti</h3>
+        </div>
+        <button onclick="closeModal('modal-ai')" class="text-zinc-400 hover:text-white text-sm">✕</button>
+      </div>
+      <p class="text-xs text-zinc-400">Kuvaile millaisen harjoitteen haluat luoda (ikäluokka, teema, pelaajamäärä, kentän koko) tai liitä valmis tekstikuvaus. Tekoäly rakentaa kenttäpiirroksen, pelaajat, kartiot ja vaiheittaisen animaation suoraan kentälle.</p>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-zinc-300">Harjoitustoive tai tekstikuvaus</label>
+        <textarea id="ai-prompt-input" rows="4" placeholder="Esim: Luo T2014-ikäluokalle 2v1 + 1mv vastahyökkäysharjoite 25x20m kentälle. Peli lähtee valmentajan syötöstä laitaan, hyökkääjät etenevät seinäsyötöllä maalintekoon ja riistosta puolustaja pelaa pienmaaliin." class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl p-3 text-xs text-white outline-none"></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="fillAiExample(1)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-300">Esimerkki: P2016 1v1 haasto &amp; maalinteko</button>
+        <button onclick="fillAiExample(2)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-300">Esimerkki: T2014 2v1 seinäsyöttö</button>
+      </div>
+
+      <div id="ai-loading-box" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2">
+        <span class="w-4 h-4 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></span>
+        <span>Rakennetaan harjoitetta ja vaiheittaista animaatiota...</span>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-ai')" class="px-3 py-2 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-300">Peruuta</button>
+        <button id="btn-run-ai" onclick="generateDrillWithAI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-zinc-950 text-xs font-extrabold">
+          ✨ Luo harjoite kentälle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ILMOITUSLAATIKKO (TOAST, EI ALERTIA) -->
+  <div id="toast-container" class="no-print fixed bottom-12 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * SJK-j Coaching Lab - Pelinrakentaja
+     * Created by Miika Rajamäki SJK-juniorit
+     */
+
+    const STORAGE_KEY = 'sjk_coaching_lab_state_v2';
+
+    // =========================================================================
+    // 1. TÄYSI 60 HARJOITTEEN KIRJASTO
+    // =========================================================================
+    function buildInitialSeedData() {
+      const folders = [
+        { id: 'f_1v1', name: '1vs1', parentId: null, isSystem: false },
+        { id: 'f_2v1_1v2', name: '2vs1 / 1vs2', parentId: null, isSystem: false },
+        { id: 'f_2v2', name: '2vs2', parentId: null, isSystem: false },
+        { id: 'f_3v2_2v3', name: '3vs2 / 2vs3', parentId: null, isSystem: false },
+        { id: 'f_3v3', name: '3vs3', parentId: null, isSystem: false },
+        { id: 'f_4v3_3v4', name: '4vs3 / 3vs4', parentId: null, isSystem: false },
+        { id: 'f_kuljettaminen', name: 'Kuljettaminen', parentId: null, isSystem: false },
+        { id: 'f_p2016', name: 'P2016 — Joukkuekansio', parentId: null, isSystem: false },
+        { id: 'f_t2014', name: 'T2014 — Joukkuekansio', parentId: null, isSystem: false }
+      ];
+
+      const detailed2v1Drills = [
+        {
+          id: 'drill_25',
+          folderId: 'f_2v1_1v2',
+          title: '25. 2v1 maaliin kahteen kertaan',
+          author: 'SJK-j Harjoitepankki',
+          ageGroup: 'Kaikki ikäluokat',
+          pitchType: 'zones_3',
+          duration: '10 yritystä',
+          players: '5 pelaajaa',
+          dimensions: '24 x 15 m (8+8+8 m)',
+          goals: 'Normaali maali',
+          description: '2v1-peli, jossa tavoitteena on edetä vastustajan maalialueelle (Alue M) kontrolloidusti kahden alueen läpi.\n• Peli lähtee pallollisen pelaajan kuljettaessa alueelle A. Toinen hyökkääjä aloittaa keskialueelta (Alue K) eikä saa tippua alueelle A.\n• Puolustajat puolustavat omilla alueillaan ja aktivoituvat, kun pallo tulee alueelle.\n• Riistosta puolustaja etenee päätyrajan yli.',
+          coachingPoints: '1. Hyökkääjä:\n• Syöttö vai kuljetus? -valinta\n• Vastustajan houkuttelu ja syötön salaaminen\n• Liikkeen jatkaminen\n\n2. Hyökkääjä:\n• Syöttölinjan avaaminen, tyhjään tilaan liikkuminen, vartalon suuntaaminen & kombinaatiot',
+          steps: [
+            {
+              id: 's1',
+              note: 'Vaihe 1: H1 kuljettaa Alueelle A ja houkuttelee 1. puolustajan',
+              items: [
+                { id: 'a1', type: 'attacker', x: 15, y: 45, label: 'H1' },
+                { id: 'b1', type: 'ball', x: 18, y: 45 },
+                { id: 'd1', type: 'defender', x: 32, y: 38, label: 'P1' },
+                { id: 'a2', type: 'attacker', x: 49, y: 36, label: 'H2' },
+                { id: 'd2', type: 'defender', x: 63, y: 45, label: 'P2' },
+                { id: 'gk1', type: 'gk', x: 83, y: 45, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 88, y: 45, rot: 90 }
+              ],
+              arrows: [{ id: 'ar1', type: 'action_dribble', x1: 15, y1: 45, x2: 28, y2: 45 }]
+            },
+            {
+              id: 's2',
+              note: 'Vaihe 2: H1 syöttää Alueelle K H2:lle ja jatkaa liikkeen tukemaan 2v1-tilannetta',
+              items: [
+                { id: 'a1', type: 'attacker', x: 44, y: 62, label: 'H1' },
+                { id: 'b1', type: 'ball', x: 52, y: 36 },
+                { id: 'd1', type: 'defender', x: 31, y: 44, label: 'P1' },
+                { id: 'a2', type: 'attacker', x: 50, y: 36, label: 'H2' },
+                { id: 'd2', type: 'defender', x: 61, y: 42, label: 'P2' },
+                { id: 'gk1', type: 'gk', x: 83, y: 45, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 88, y: 45, rot: 90 }
+              ],
+              arrows: [
+                { id: 'ar2', type: 'action_pass', x1: 28, y1: 45, x2: 50, y2: 36 },
+                { id: 'ar3', type: 'action_run', x1: 28, y1: 45, x2: 44, y2: 62 }
+              ]
+            },
+            {
+              id: 's3',
+              note: 'Vaihe 3: 2v1-ohitus Alueella K ja murtautuminen Alueelle M maalintekoon',
+              items: [
+                { id: 'a1', type: 'attacker', x: 70, y: 60, label: 'H1' },
+                { id: 'b1', type: 'ball', x: 87, y: 46 },
+                { id: 'd1', type: 'defender', x: 31, y: 44, label: 'P1' },
+                { id: 'a2', type: 'attacker', x: 68, y: 34, label: 'H2' },
+                { id: 'd2', type: 'defender', x: 62, y: 48, label: 'P2' },
+                { id: 'gk1', type: 'gk', x: 83, y: 47, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 88, y: 45, rot: 90 }
+              ],
+              arrows: [
+                { id: 'ar4', type: 'action_pass', x1: 52, y1: 36, x2: 70, y2: 60 },
+                { id: 'ar5', type: 'action_shot', x1: 70, y1: 60, x2: 87, y2: 46 }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'drill_26',
+          folderId: 'f_2v1_1v2',
+          title: '26. 2v1 selkä menosuuntaan',
+          author: 'SJK-j Harjoitepankki',
+          ageGroup: 'Kaikki ikäluokat',
+          pitchType: 'box_m',
+          duration: '10 yritystä',
+          players: '5 pelaajaa',
+          dimensions: '30 x 25 m',
+          goals: 'Normaali + päätyalue',
+          description: '2v1-peli, jossa hyökkääjä vastaanottaa pallon selkä maaliin päin puolustajan paineessa. Puolustaja yrittää riistää pallon ja kuljettaa vasemman päädyn maalialueelle.\n• Peli lähtee valmentajan syötöstä merkatulle hyökkääjälle.\n• Hyökkäävä joukkue saa tehdä maalin vain alueen M sisältä.',
+          coachingPoints: '1. Hyökkääjä:\n• Pallon suojaaminen selkä menosuuntaan\n• Irtaantuminen paineesta\n• Liikkeen jatkaminen syötöstä\n\n2. Hyökkääjä:\n• Pallollisen tukeminen, syöttölinjan avaaminen ja tyhjään tilaan liikkuminen',
+          steps: [
+            {
+              id: 's1',
+              note: 'Vaihe 1: Valmentaja syöttää selkä maaliin päin olevalle hyökkääjälle H1',
+              items: [
+                { id: 'v1', type: 'coach', x: 31, y: 86, label: 'V' },
+                { id: 'b1', type: 'ball', x: 31, y: 80 },
+                { id: 'a1', type: 'attacker', x: 33, y: 36, label: 'H1' },
+                { id: 'd1', type: 'defender', x: 39, y: 34, label: 'P1' },
+                { id: 'a2', type: 'attacker', x: 63, y: 48, label: 'H2' },
+                { id: 'gk1', type: 'gk', x: 85, y: 47, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 90, y: 47, rot: 90 }
+              ],
+              arrows: [
+                { id: 'ar1', type: 'action_pass', x1: 31, y1: 80, x2: 33, y2: 39 },
+                { id: 'ar2', type: 'action_run', x1: 63, y1: 48, x2: 50, y2: 52 }
+              ]
+            },
+            {
+              id: 's2',
+              note: 'Vaihe 2: H1 suojaa palloa, pudottaa tukipelaajalle H2 ja irtoaa pystyyn',
+              items: [
+                { id: 'v1', type: 'coach', x: 31, y: 86, label: 'V' },
+                { id: 'b1', type: 'ball', x: 50, y: 52 },
+                { id: 'a1', type: 'attacker', x: 34, y: 36, label: 'H1' },
+                { id: 'd1', type: 'defender', x: 42, y: 38, label: 'P1' },
+                { id: 'a2', type: 'attacker', x: 50, y: 52, label: 'H2' },
+                { id: 'gk1', type: 'gk', x: 85, y: 47, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 90, y: 47, rot: 90 }
+              ],
+              arrows: [
+                { id: 'ar3', type: 'action_pass', x1: 33, y1: 36, x2: 50, y2: 52 },
+                { id: 'ar4', type: 'action_run', x1: 34, y1: 36, x2: 72, y2: 34 }
+              ]
+            },
+            {
+              id: 's3',
+              note: 'Vaihe 3: H2 vapauttaa pystyyn juosseen H1:n Alueelle M maalintekoon',
+              items: [
+                { id: 'v1', type: 'coach', x: 31, y: 86, label: 'V' },
+                { id: 'b1', type: 'ball', x: 89, y: 46 },
+                { id: 'a1', type: 'attacker', x: 74, y: 35, label: 'H1' },
+                { id: 'd1', type: 'defender', x: 60, y: 44, label: 'P1' },
+                { id: 'a2', type: 'attacker', x: 62, y: 58, label: 'H2' },
+                { id: 'gk1', type: 'gk', x: 85, y: 45, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 90, y: 47, rot: 90 }
+              ],
+              arrows: [
+                { id: 'ar5', type: 'action_pass', x1: 50, y1: 52, x2: 74, y2: 35 },
+                { id: 'ar6', type: 'action_shot', x1: 74, y1: 35, x2: 89, y2: 46 }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'drill_29',
+          folderId: 'f_2v1_1v2',
+          title: '29. 2v1+2mv joukkuekisana',
+          author: 'SJK-j Harjoitepankki',
+          ageGroup: 'Kaikki ikäluokat',
+          pitchType: 'green_full',
+          duration: '20 maalia (tauko 10:ssä)',
+          players: '14 pelaajaa',
+          dimensions: '30 x 20 m',
+          goals: '2 normaalia maalia',
+          description: '2v1-peli kahdella maalilla joukkuekisana.\n• Kun jompikumpi joukkue tekee maalin (tai pallo menee yli), tilanne päättyy ja kaksi vaihdossa olevaa puolustavan joukkueen pelaajaa lähtee välittömästi hyökkäämään vastustajan maalia kohti.\n• Toinen edellisen tilanteen hyökkääjistä jää 1. puolustajaksi.',
+          coachingPoints: '2. Hyökkääjä:\n• Syöttölinjan avaaminen ja säilyttäminen\n• Liikkuminen tyhjään tilaan\n• Nopea roolinvaihto 2. Hyökkääjästä 1. Puolustajaksi\n\nYleinen:\n• Välitön reagointi tilanteenvaihtoihin',
+          steps: [
+            {
+              id: 's1',
+              note: 'Vaihe 1: Punaiset hyökkäävät 2v1 sinistä puolustajaa vastaan',
+              items: [
+                { id: 'gk1', type: 'gk', x: 13, y: 48, label: 'MV' },
+                { id: 'gk2', type: 'gk', x: 82, y: 48, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 8, y: 48, rot: 270 },
+                { id: 'g2', type: 'goal_5x2', x: 87, y: 48, rot: 90 },
+                { id: 'r1', type: 'attacker', x: 36, y: 60, label: 'H1' },
+                { id: 'r2', type: 'attacker', x: 36, y: 34, label: 'H2' },
+                { id: 'b1', type: 'ball', x: 39, y: 60 },
+                { id: 'bl1', type: 'defender', x: 49, y: 44, label: 'P1' },
+                { id: 'bl_w1', type: 'defender', x: 81, y: 18, label: 'V1' },
+                { id: 'bl_w2', type: 'defender', x: 87, y: 18, label: 'V2' },
+                { id: 'r_w1', type: 'attacker', x: 10, y: 80, label: 'V1' },
+                { id: 'r_w2', type: 'attacker', x: 17, y: 80, label: 'V2' }
+              ],
+              arrows: [
+                { id: 'ar1', type: 'action_dribble', x1: 36, y1: 60, x2: 56, y2: 62 },
+                { id: 'ar2', type: 'action_run', x1: 36, y1: 34, x2: 60, y2: 32 }
+              ]
+            },
+            {
+              id: 's2',
+              note: 'Vaihe 2: Punainen syöttää viereen ja viimeistelee maalin',
+              items: [
+                { id: 'gk1', type: 'gk', x: 13, y: 48, label: 'MV' },
+                { id: 'gk2', type: 'gk', x: 82, y: 46, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 8, y: 48, rot: 270 },
+                { id: 'g2', type: 'goal_5x2', x: 87, y: 48, rot: 90 },
+                { id: 'r1', type: 'attacker', x: 58, y: 62, label: 'H1' },
+                { id: 'r2', type: 'attacker', x: 64, y: 34, label: 'H2' },
+                { id: 'b1', type: 'ball', x: 86, y: 47 },
+                { id: 'bl1', type: 'defender', x: 56, y: 50, label: 'P1' },
+                { id: 'bl_w1', type: 'defender', x: 81, y: 18, label: 'V1' },
+                { id: 'bl_w2', type: 'defender', x: 87, y: 18, label: 'V2' },
+                { id: 'r_w1', type: 'attacker', x: 10, y: 80, label: 'V1' },
+                { id: 'r_w2', type: 'attacker', x: 17, y: 80, label: 'V2' }
+              ],
+              arrows: [
+                { id: 'ar3', type: 'action_pass', x1: 58, y1: 62, x2: 64, y2: 34 },
+                { id: 'ar4', type: 'action_shot', x1: 64, y1: 34, x2: 86, y2: 47 }
+              ]
+            },
+            {
+              id: 's3',
+              note: 'Vaihe 3: Välitön tilanteenvaihto — Siniset V1 & V2 hyökkäävät 2v1 Punaista H2:ta vastaan',
+              items: [
+                { id: 'gk1', type: 'gk', x: 13, y: 48, label: 'MV' },
+                { id: 'gk2', type: 'gk', x: 82, y: 48, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 8, y: 48, rot: 270 },
+                { id: 'g2', type: 'goal_5x2', x: 87, y: 48, rot: 90 },
+                { id: 'r1', type: 'attacker', x: 85, y: 80, label: 'H1' },
+                { id: 'r2', type: 'attacker', x: 52, y: 46, label: 'P1' },
+                { id: 'b1', type: 'ball', x: 64, y: 28 },
+                { id: 'bl1', type: 'defender', x: 85, y: 86, label: 'V' },
+                { id: 'bl_w1', type: 'defender', x: 66, y: 28, label: 'H1' },
+                { id: 'bl_w2', type: 'defender', x: 68, y: 62, label: 'H2' },
+                { id: 'r_w1', type: 'attacker', x: 10, y: 80, label: 'V1' },
+                { id: 'r_w2', type: 'attacker', x: 17, y: 80, label: 'V2' }
+              ],
+              arrows: [
+                { id: 'ar5', type: 'action_dribble', x1: 66, y1: 28, x2: 46, y2: 34 },
+                { id: 'ar6', type: 'action_run', x1: 68, y1: 62, x2: 46, y2: 62 }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'drill_33',
+          folderId: 'f_2v1_1v2',
+          title: '33. 1v2 kohdepelaajalla',
+          author: 'SJK-j Harjoitepankki',
+          ageGroup: 'Kaikki ikäluokat',
+          pitchType: 'zones_3',
+          duration: '10 yritystä (vaihto 2 jälk.)',
+          players: '4 pelaajaa',
+          dimensions: '26 x 15 m (3+20+3 m)',
+          goals: 'Eteneminen maalialueelle',
+          description: '1v2-peli, jossa punaisen hyökkääjän tavoitteena on syöttää pallo keskialueen (Alue K) läpi oikean päädyn maalialueelle (Alue M) kohdepelaajalle.\n• Puolustava sininen kaksikko tekee riistosta maalin etenemällä vasemman päädyn maalialueelle.\n• Peli lähtee valmentajan syötöstä.',
+          coachingPoints: '1. Puolustaja:\n• Paineen antaminen pallolliselle\n• Syötön peittäminen linjaan\n\n2. Puolustaja:\n• 1. Puolustajan tukeminen ja varmistaminen\n• Roolin vaihtaminen jos 1. puolustaja ohitetaan\n• Syötön peittäminen eteenpäin kohdepelaajalle',
+          steps: [
+            {
+              id: 's1',
+              note: 'Vaihe 1: Valmentaja syöttää hyökkääjälle, sininen kaksikko organisoi prässin ja tuen',
+              items: [
+                { id: 'v1', type: 'coach', x: 35, y: 85, label: 'V' },
+                { id: 'b1', type: 'ball', x: 35, y: 78 },
+                { id: 'a1', type: 'attacker', x: 29, y: 42, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 80, y: 41, label: 'Kohde' },
+                { id: 'd1', type: 'defender', x: 46, y: 49, label: 'P1' },
+                { id: 'd2', type: 'defender', x: 61, y: 37, label: 'P2' }
+              ],
+              arrows: [
+                { id: 'ar1', type: 'action_pass', x1: 35, y1: 78, x2: 30, y2: 45 },
+                { id: 'ar2', type: 'action_run', x1: 46, y1: 49, x2: 38, y2: 44 }
+              ]
+            },
+            {
+              id: 's2',
+              note: 'Vaihe 2: P1 peittää suoran syötön ja ohjaa laitaan, P2 peittää syöttölinjan kohdepelaajalle',
+              items: [
+                { id: 'v1', type: 'coach', x: 35, y: 85, label: 'V' },
+                { id: 'b1', type: 'ball', x: 33, y: 60 },
+                { id: 'a1', type: 'attacker', x: 32, y: 60, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 80, y: 54, label: 'Kohde' },
+                { id: 'd1', type: 'defender', x: 40, y: 54, label: 'P1' },
+                { id: 'd2', type: 'defender', x: 60, y: 52, label: 'P2' }
+              ],
+              arrows: [{ id: 'ar3', type: 'action_dribble', x1: 29, y1: 42, x2: 32, y2: 60 }]
+            },
+            {
+              id: 's3',
+              note: 'Vaihe 3: Sininen kaksikko riistää pallon ja etenee vasemmalle maalialueelle (Alue M)',
+              items: [
+                { id: 'v1', type: 'coach', x: 35, y: 85, label: 'V' },
+                { id: 'b1', type: 'ball', x: 14, y: 52 },
+                { id: 'a1', type: 'attacker', x: 35, y: 62, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 80, y: 54, label: 'Kohde' },
+                { id: 'd1', type: 'defender', x: 16, y: 52, label: 'P1' },
+                { id: 'd2', type: 'defender', x: 32, y: 40, label: 'P2' }
+              ],
+              arrows: [{ id: 'ar4', type: 'action_dribble', x1: 40, y1: 54, x2: 16, y2: 52 }]
+            }
+          ]
+        },
+        {
+          id: 'drill_34',
+          folderId: 'f_2v1_1v2',
+          title: '34. 2v1 laidasta',
+          author: 'SJK-j Harjoitepankki',
+          ageGroup: 'Kaikki ikäluokat',
+          pitchType: 'lanes_2v1',
+          duration: '10 yritystä',
+          players: '7 pelaajaa',
+          dimensions: '30 x 20 m',
+          goals: 'Normaali + minimaali',
+          description: '2v1-peli, jossa tavoitteena on edetä maalintekoon. Maali tehdään alueelta 2. Riistosta puolustaja tekee maalin minimaaliin.\n• Peli lähtee käyntiin syötöllä hyökkääjälle.\n• Vastustajan lähtösijoittumista muutetaan: 1) Oikealta rajalta, 2) Vasemmalta rajalta, 3) Puolustaja ryntää, 4) Lähtö läheltä hyökkääjää.',
+          coachingPoints: '1. Hyökkääjä:\n• Vastustajan haastaminen ja manipulointi eri tavoin\n• Sopeutuminen puolustajan toiminnan muutoksiin\n• Roolin vaihtaminen 1. Hyökkääjästä 1. Puolustajaan\n\n1. Puolustaja:\n• Hidastaminen, ohjaaminen ja etenemisen estäminen',
+          steps: [
+            {
+              id: 's1',
+              note: 'Vaihe 1: Syöttö laitaan hyökkääjälle, 2v1-asetelma käynnistyy',
+              items: [
+                { id: 'a1', type: 'attacker', x: 24, y: 54, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 45, y: 86, label: 'H2' },
+                { id: 'a3', type: 'attacker', x: 51, y: 59, label: 'H3' },
+                { id: 'd1', type: 'defender', x: 58, y: 52, label: 'P1' },
+                { id: 'd2', type: 'defender', x: 63, y: 42, label: 'P2' },
+                { id: 'gk1', type: 'gk', x: 91, y: 47, label: 'MV' },
+                { id: 'b1', type: 'ball', x: 32, y: 53 },
+                { id: 'g1', type: 'goal_5x2', x: 96, y: 47, rot: 90 },
+                { id: 'gm1', type: 'goal_mini', x: 31, y: 83, rot: 40 },
+                { id: 'c1', type: 'cone', x: 30, y: 62 },
+                { id: 'c2', type: 'cone', x: 49, y: 94 },
+                { id: 'c3', type: 'cone', x: 74, y: 77 },
+                { id: 'c4', type: 'cone', x: 95, y: 62 },
+                { id: 'c5', type: 'cone', x: 95, y: 38 }
+              ],
+              arrows: [{ id: 'ar1', type: 'action_pass', x1: 32, y1: 53, x2: 45, y2: 83 }]
+            },
+            {
+              id: 's2',
+              note: 'Vaihe 2: Hyökkääjä kuljettaa kohti Aluetta 2 ja tukipelaaja avaa syöttölinjan',
+              items: [
+                { id: 'a1', type: 'attacker', x: 24, y: 54, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 62, y: 78, label: 'H2' },
+                { id: 'a3', type: 'attacker', x: 65, y: 55, label: 'H3' },
+                { id: 'd1', type: 'defender', x: 67, y: 64, label: 'P1' },
+                { id: 'd2', type: 'defender', x: 63, y: 42, label: 'P2' },
+                { id: 'gk1', type: 'gk', x: 91, y: 49, label: 'MV' },
+                { id: 'b1', type: 'ball', x: 63, y: 77 },
+                { id: 'g1', type: 'goal_5x2', x: 96, y: 47, rot: 90 },
+                { id: 'gm1', type: 'goal_mini', x: 31, y: 83, rot: 40 },
+                { id: 'c1', type: 'cone', x: 30, y: 62 },
+                { id: 'c2', type: 'cone', x: 49, y: 94 },
+                { id: 'c3', type: 'cone', x: 74, y: 77 },
+                { id: 'c4', type: 'cone', x: 95, y: 62 },
+                { id: 'c5', type: 'cone', x: 95, y: 38 }
+              ],
+              arrows: [
+                { id: 'ar2', type: 'action_dribble', x1: 45, y1: 86, x2: 62, y2: 78 },
+                { id: 'ar3', type: 'action_run', x1: 51, y1: 59, x2: 65, y2: 55 }
+              ]
+            },
+            {
+              id: 's3',
+              note: 'Vaihe 3: Seinäsyöttö Alueelle 2 ja viimeistely maaliin',
+              items: [
+                { id: 'a1', type: 'attacker', x: 24, y: 54, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 78, y: 66, label: 'H2' },
+                { id: 'a3', type: 'attacker', x: 76, y: 48, label: 'H3' },
+                { id: 'd1', type: 'defender', x: 74, y: 59, label: 'P1' },
+                { id: 'd2', type: 'defender', x: 63, y: 42, label: 'P2' },
+                { id: 'gk1', type: 'gk', x: 92, y: 48, label: 'MV' },
+                { id: 'b1', type: 'ball', x: 95, y: 46 },
+                { id: 'g1', type: 'goal_5x2', x: 96, y: 47, rot: 90 },
+                { id: 'gm1', type: 'goal_mini', x: 31, y: 83, rot: 40 },
+                { id: 'c1', type: 'cone', x: 30, y: 62 },
+                { id: 'c2', type: 'cone', x: 49, y: 94 },
+                { id: 'c3', type: 'cone', x: 74, y: 77 },
+                { id: 'c4', type: 'cone', x: 95, y: 62 },
+                { id: 'c5', type: 'cone', x: 95, y: 38 }
+              ],
+              arrows: [
+                { id: 'ar4', type: 'action_pass', x1: 63, y1: 77, x2: 76, y2: 48 },
+                { id: 'ar5', type: 'action_shot', x1: 76, y1: 48, x2: 95, y2: 46 }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'drill_35',
+          folderId: 'f_2v1_1v2',
+          title: '35. 2v1+1mv suojaukseen',
+          author: 'SJK-j Harjoitepankki',
+          ageGroup: 'Kaikki ikäluokat',
+          pitchType: 'box_m',
+          duration: '10 yritystä',
+          players: '6 pelaajaa',
+          dimensions: '20 x 30 m',
+          goals: 'Normaali + 2 minimaalia',
+          description: '2v1-peli, jossa tavoitteena on edetä maalintekoon. Puolustajan tavoitteena on estää maalinteko ja riiston jälkeen tehdä maali jompaankumpaan minimaaliin.\n• Peli lähtee valmentajan syötöstä kohti jompaakumpaa kulmaa. Puolustaja lähtee keskeltä tötsältä, hyökkääjät noin metrin edeltä.\n• Hyökkäävä joukkue saa tehdä maalin vain alueen M sisältä.',
+          coachingPoints: '1. Hyökkääjä:\n• Pallon suojaaminen ja irtaantuminen paineesta\n• Syöttäminen ja maalinteko\n• Roolin vaihtaminen 1. Puolustajasta 1. Hyökkääjään\n\n2. Hyökkääjä:\n• Pallollisen tukeminen, syöttölinjan avaaminen, tyhjään tilaan liikkuminen',
+          steps: [
+            {
+              id: 's1',
+              note: 'Vaihe 1: Valmentaja syöttää kulmaan ja pelaajat irtoavat liikkeelle',
+              items: [
+                { id: 'c_coach', type: 'coach', x: 48, y: 88, label: 'V' },
+                { id: 'b1', type: 'ball', x: 48, y: 83 },
+                { id: 'a1', type: 'attacker', x: 43, y: 58, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 54, y: 58, label: 'H2' },
+                { id: 'd1', type: 'defender', x: 48, y: 58, label: 'P1' },
+                { id: 'gk1', type: 'gk', x: 48, y: 17, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 48, y: 10, rot: 0 },
+                { id: 'gm1', type: 'goal_mini', x: 31, y: 90, rot: 0 },
+                { id: 'gm2', type: 'goal_mini', x: 65, y: 90, rot: 0 },
+                { id: 'cone_mid', type: 'cone', x: 48, y: 53 }
+              ],
+              arrows: [
+                { id: 'ar1', type: 'action_pass', x1: 48, y1: 83, x2: 66, y2: 46 },
+                { id: 'ar2', type: 'action_run', x1: 54, y1: 58, x2: 64, y2: 46 },
+                { id: 'ar3', type: 'action_run', x1: 48, y1: 58, x2: 58, y2: 45 }
+              ]
+            },
+            {
+              id: 's2',
+              note: 'Vaihe 2: H2 suojaa palloa alueen M reunalla, H1 tukee syöttölinjaan',
+              items: [
+                { id: 'c_coach', type: 'coach', x: 48, y: 88, label: 'V' },
+                { id: 'b1', type: 'ball', x: 64, y: 44 },
+                { id: 'a1', type: 'attacker', x: 42, y: 36, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 64, y: 45, label: 'H2' },
+                { id: 'd1', type: 'defender', x: 58, y: 43, label: 'P1' },
+                { id: 'gk1', type: 'gk', x: 50, y: 17, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 48, y: 10, rot: 0 },
+                { id: 'gm1', type: 'goal_mini', x: 31, y: 90, rot: 0 },
+                { id: 'gm2', type: 'goal_mini', x: 65, y: 90, rot: 0 },
+                { id: 'cone_mid', type: 'cone', x: 48, y: 53 }
+              ],
+              arrows: [{ id: 'ar4', type: 'action_pass', x1: 64, y1: 44, x2: 42, y2: 36 }]
+            },
+            {
+              id: 's3',
+              note: 'Vaihe 3: H1 viimeistelee alueen M sisältä maaliin',
+              items: [
+                { id: 'c_coach', type: 'coach', x: 48, y: 88, label: 'V' },
+                { id: 'b1', type: 'ball', x: 48, y: 11 },
+                { id: 'a1', type: 'attacker', x: 42, y: 28, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 60, y: 35, label: 'H2' },
+                { id: 'd1', type: 'defender', x: 52, y: 35, label: 'P1' },
+                { id: 'gk1', type: 'gk', x: 47, y: 17, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 48, y: 10, rot: 0 },
+                { id: 'gm1', type: 'goal_mini', x: 31, y: 90, rot: 0 },
+                { id: 'gm2', type: 'goal_mini', x: 65, y: 90, rot: 0 },
+                { id: 'cone_mid', type: 'cone', x: 48, y: 53 }
+              ],
+              arrows: [{ id: 'ar5', type: 'action_shot', x1: 42, y1: 28, x2: 48, y2: 11 }]
+            }
+          ]
+        }
+      ];
+
+      const catalogSpecs = [
+        // 1vs1 (1-20)
+        { num: 1, folderId: 'f_1v1', title: '1. 1v1 Suora haasto maalintekoon', archetype: '1v1', dim: '20 x 15 m', players: '6–8 pelaajaa', pitch: 'green_full', desc: 'Hyökkääjä kuljettaa portin läpi ja haastaa puolustajan 1v1-tilanteessa maalintekoon. Puolustaja tekee riistosta maalin pienmaaliin.', coach: '• Rohkea haastaminen vauhdilla\n• Harhautus ja rytminvaihdos\n• Katse ylös ennen laukausta' },
+        { num: 2, folderId: 'f_1v1', title: '2. 1v1 Sivupaineesta ohitus', archetype: '1v1', dim: '20 x 15 m', players: '6–8 pelaajaa', pitch: 'green_full', desc: 'Pelaajat lähtevät rinnakkain syötöstä. Hyökkääjä suojaa palloa vartalolla ja pyrkii murtautumaan maalintekoon.', coach: '• Pallon suojaaminen kauemmalla jalalla\n• Käännös ja irtaantuminen paineesta' },
+        { num: 3, folderId: 'f_1v1', title: '3. 1v1 Selkä maaliin päin kääntyminen', archetype: '1v1', dim: '20 x 15 m', players: '6 pelaajaa', pitch: 'box_m', desc: 'Hyökkääjä vastaanottaa syötön selkä maaliin päin puolustajan ollessa selässä. Tavoitteena kääntyä ja viimeistellä alueelta M.', coach: '• Ensimmäinen kosketus tyhjään tilaan\n• Harhautus ennen kääntymistä' },
+        { num: 4, folderId: 'f_1v1', title: '4. 1v1 Kaistanvaihto & viimeistely', archetype: '1v1', dim: '24 x 16 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Hyökkääjä voi viimeistellä kahteen eri maaliin. Puolustaja ohjaa laitaan ja yrittää riistää pallon.', coach: '• Puolustajan painopisteen horjuttaminen\n• Nopea suunnanmuutos vapaalle kaistalle' },
+        { num: 5, folderId: 'f_1v1', title: '5. 1v1+1mv Maalialueelle eteneminen', archetype: '1v1', dim: '22 x 15 m', players: '6 pelaajaa', pitch: 'box_m', desc: '1v1-peli, jossa maali hyväksytään vain maalialueen M sisältä. Riistosta vastahyökkäys pienmaaleihin.', coach: '• Ohitus ennen laukaisusektoria\n• Välitön reagointi pallonmenetykseen' },
+        { num: 6, folderId: 'f_1v1', title: '6. 1v1 Porttien läpi kuljettaminen', archetype: '1v1', dim: '20 x 20 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Pisteen saa kuljettamalla pallon hallitusti jommankumman päätyportin läpi. Puolustaja riistää ja hyökkää vastakkaiseen suuntaan.', coach: '• Harhautus ennen porttia\n• Rytminvaihdos portin läpi' },
+        { num: 7, folderId: 'f_1v1', title: '7. 1v1 Rangaistusalueen rajalta', archetype: '1v1', dim: '20 x 18 m', players: '8 pelaajaa', pitch: 'box_m', desc: 'Nopea 1v1-haasto lähellä maalia. Hyökkääjällä 6 sekuntia aikaa päättää hyökkäys laukaukseen.', coach: '• Päättäväinen ratkaisu ja laukaus\n• Puolustajan laukauksen peittäminen' },
+        { num: 8, folderId: 'f_1v1', title: '8. 1v1 Vastahyökkäys & takaprässi', archetype: '1v1', dim: '25 x 15 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Laukauksen jälkeen laukojasta tulee välittömästi puolustaja uutta kentälle tulevaa hyökkääjää vastaan.', coach: '• Välitön roolinvaihto\n• 1. Puolustajan hidastaminen ja ohjaaminen' },
+        { num: 9, folderId: 'f_1v1', title: '9. 1v1 Kääntyminen kahdelle maalille', archetype: '1v1', dim: '22 x 18 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Keskialueella tapahtuva 1v1-kaksinkamppailu, jossa kummallakin pelaajalla on oma puolustettava maali.', coach: '• Havainnointi ennen pallon saamista\n• Suojaus ja nopea suunnanmuutos' },
+        { num: 10, folderId: 'f_1v1', title: '10. 1v1 Laidasta sisäänleikkaus', archetype: '1v1', dim: '25 x 18 m', players: '8 pelaajaa', pitch: 'lanes_2v1', desc: 'Hyökkääjä etenee laitaa pitkin ja päättää leikkaako keskustaan laukaisupaikkaan vai ohittaako päätyrajalle.', coach: '• Puolustajan asennon lukeminen\n• Terävä leikkaus ja laukaus' },
+        { num: 11, folderId: 'f_1v1', title: '11. 1v1 Kilpajuoksu pallolle', archetype: '1v1', dim: '24 x 15 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Valmentaja syöttää pallon vapaaseen tilaan. Ensimmäisenä palloon ehtivä on hyökkääjä, toinen puolustaja.', coach: '• Räjähtävä lähtö ja vartalon käyttö\n• Pallon hallinta täydessä vauhdissa' },
+        { num: 12, folderId: 'f_1v1', title: '12. 1v1 Seinäsyötöstä läpiajoon', archetype: '1v1', dim: '24 x 16 m', players: '7 pelaajaa', pitch: 'green_full', desc: 'Hyökkääjä käyttää seinäsyötön päätyjokerilla ja kohtaa puolustajan vauhdissa 1v1.', coach: '• Liikkeen jatkaminen syötön jälkeen\n• Ensimmäinen kosketus eteenpäin' },
+        { num: 13, folderId: 'f_1v1', title: '13. 1v1 Neljän portin peli', archetype: '1v1', dim: '20 x 20 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Pisteen saa kuljettamalla mistä tahansa neljästä kulmaportista läpi. Pakottaa jatkuvaan suunnanmuutokseen.', coach: '• Harhautukset (askelharhautus, leikkaus, U-käännös)\n• Katse ylhäällä vapaan portin löytämiseksi' },
+        { num: 14, folderId: 'f_1v1', title: '14. 1v1 Puolustajan ohjaaminen laitaan', archetype: '1v1', dim: '25 x 15 m', players: '6 pelaajaa', pitch: 'lanes_2v1', desc: 'Painopiste 1. puolustajan toiminnassa: etäisyyden säätäminen, vauhdin hidastaminen ja ohjaaminen vaarattomaan suuntaan.', coach: '• Kylki edellä puolustaminen\n• Oikea hetki riistolle' },
+        { num: 15, folderId: 'f_1v1', title: '15. 1v1+2mv Kuningaskenttä', archetype: '1v1', dim: '20 x 15 m', players: '8–10 pelaajaa', pitch: 'green_full', desc: 'Nopeatempoinen 1v1-turnaus kahdella isolla maalilla. Voittaja jatkaa kentällä, haastaja vaihtuu.', coach: '• Korkea intensiteetti ja voittamisen halu\n• Nopeat ratkaisut molempiin suuntiin' },
+        { num: 16, folderId: 'f_1v1', title: '16. 1v1 Keskialueen läpimurto', archetype: '1v1', dim: '24 x 15 m', players: '6 pelaajaa', pitch: 'zones_3', desc: 'Hyökkääjän tulee ohittaa puolustaja keskialueella (Alue K) päästäkseen viimeistelemään Alueelle M.', coach: '• Puolustajan houkuttelu liikkeeseen\n• Ohitus rytminvaihdoksella' },
+        { num: 17, folderId: 'f_1v1', title: '17. 1v1 Pallon suojaus & käännös', archetype: '1v1', dim: '18 x 15 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Pieni tila, jossa hyökkääjä suojaa palloa 3 sekuntia ja iskee sitten vapaalle puolelle maalintekoon.', coach: '• Matala painopiste ja käsien käyttö suojauksessa\n• Terävä käännös tyhjään tilaan' },
+        { num: 18, folderId: 'f_1v1', title: '18. 1v1 Ristikkäislähtö maalille', archetype: '1v1', dim: '24 x 18 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Hyökkääjä ja puolustaja kiertävät omat kartionsa ja kohtaavat etuviistosta 1v1-tilanteessa.', coach: '• Kulman leikkaaminen kohti maalia\n• Viimeistely liikkeestä' },
+        { num: 19, folderId: 'f_1v1', title: '19. 1v1 Harhautus & laukaus takakulmaan', archetype: '1v1', dim: '20 x 15 m', players: '6 pelaajaa', pitch: 'box_m', desc: 'Hyökkääjä haastaa rangaistusalueen rajalla ja hakee laukaisulinjan ohi peittävän puolustajan.', coach: '• Jalan vapauttaminen laukaukselle\n• Tarkka viimeistely' },
+        { num: 20, folderId: 'f_1v1', title: '20. 1v1 Tilanteenvaihto 3 maaliin', archetype: '1v1', dim: '22 x 18 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Hyökkääjä hyökkää isoon maaliin, puolustaja hyökkää riistosta kahteen pienmaaliin.', coach: '• Välitön suunnanmuutos riiston jälkeen\n• Maalinteon tehokkuus' },
+
+        // 2vs1 / 1vs2 (21-35)
+        { num: 21, folderId: 'f_2v1_1v2', title: '21. 2v1 Perusylivoima maalille', archetype: '2v1', dim: '25 x 18 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Klassinen 2v1-hyökkäys keskustasta. Pallollinen kuljettaa kohti puolustajaa ja valitsee syötön tai oman haaston.', coach: '• 1. Hyökkääjä: Sitouta puolustaja\n• 2. Hyökkääjä: Pidä leveys ja syöttölinja auki' },
+        { num: 22, folderId: 'f_2v1_1v2', title: '22. 2v1 Seinäsyöttö keskustassa', archetype: '2v1', dim: '25 x 18 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Hyökkääjät murtautuvat puolustajan ohi nopealla seinäsyötöllä tai takakierrolla.', coach: '• Syötön ajoitus ja laatu\n• Räjähtävä liike syötön jälkeen' },
+        { num: 23, folderId: 'f_2v1_1v2', title: '23. 2v1 Takakierto laidassa', archetype: '2v1', dim: '28 x 18 m', players: '7 pelaajaa', pitch: 'lanes_2v1', desc: 'Pallollinen leikkaa keskelle ja tukipelaaja tekee takakierron tyhjään tilaan laitaan.', coach: '• Kommunikaatio ja ajoitus\n• Valinta syötön ja oman laukauksen välillä' },
+        { num: 24, folderId: 'f_2v1_1v2', title: '24. 1v2 Puolustaminen & syötön peitto', archetype: '1v2', dim: '24 x 16 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Yksi puolustaja puolustaa kahta hyökkääjää vastaan ja pyrkii estämään etenemisen sekä ohjaamaan laitaan.', coach: '• Sijoittuminen kahden hyökkääjän väliin\n• Syöttölinjan peittäminen ja hidastaminen' },
+        { num: 27, folderId: 'f_2v1_1v2', title: '27. 2v1 Vastahyökkäys riistosta', archetype: '2v1', dim: '28 x 20 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Kaksi hyökkääjää käynnistää nopean vastahyökkäyksen yhtä puolustajaa vastaan ennen kuin takaprässi ehtii mukaan.', coach: '• Kova vauhti eteenpäin\n• Päätöksenteko vauhdissa' },
+        { num: 28, folderId: 'f_2v1_1v2', title: '28. 1v2 + 2v1 Aaltomainen peli', archetype: '2v1', dim: '30 x 20 m', players: '9 pelaajaa', pitch: 'green_full', desc: 'Aaltomainen harjoite: ensin 1v2, jonka jälkeen uusi pelaaja liittyy mukaan ja peli kääntyy 2v1-ylivoimaksi.', coach: '• Jatkuva valmius tilanteenvaihtoon\n• Ylivoiman hyödyntäminen nopeasti' },
+        { num: 30, folderId: 'f_2v1_1v2', title: '30. 2v1 Maalialueelle murtautuminen', archetype: '2v1', dim: '25 x 20 m', players: '6 pelaajaa', pitch: 'box_m', desc: 'Hyökkääjien tulee pelata pallo liikkuvalle pelaajalle alueelle M maalintekoa varten.', coach: '• Syöttö juoksulinjalle\n• Ensimmäisen kosketuksen viimeistely' },
+        { num: 31, folderId: 'f_2v1_1v2', title: '31. 1v2 Aluepuolustaminen & tuki', archetype: '1v2', dim: '24 x 16 m', players: '6 pelaajaa', pitch: 'zones_3', desc: 'Kaksi puolustajaa puolustaa yhtä taitavaa hyökkääjää vastaan. Tavoitteena riisto ja nopea avaus.', coach: '• 1. Puolustaja prässää, 2. Puolustaja varmistaa\n• Etäisyyksien hallinta' },
+        { num: 32, folderId: 'f_2v1_1v2', title: '32. 2v1 Ristikkäisjuoksu & viimeistely', archetype: '2v1', dim: '26 x 18 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Hyökkääjät tekevät ristikkäisjuoksun puolustajan edessä luoden tilan laukaukselle tai läpisyötölle.', coach: '• Puolustajan huomion kiinnittäminen\n• Syötön salaaminen' },
+
+        // 2vs2 (36-41)
+        { num: 36, folderId: 'f_2v2', title: '36. 2v2 Pienpeli kahdella maalilla', archetype: '2v2', dim: '25 x 18 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Intensiivinen 2v2-peli isoihin maaleihin maalivahdeilla. Keskitytään pallollisen tukemiseen ja 1. & 2. puolustajan yhteistyöhön.', coach: '• Palloton liike ja pelattavaksi hakeutuminen\n• Puolustajien kommunikointi ja varmistus' },
+        { num: 37, folderId: 'f_2v2', title: '37. 2v2 Neljän pienmaalin peli', archetype: '2v2', dim: '24 x 20 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Molemmat joukkueet puolustavat kahta pienmaalia ja hyökkäävät kahteen. Opettaa painopisteen vaihtoa.', coach: '• Tyhjän maalin tunnistaminen\n• Nopea syöttö vapaalle puolelle' },
+        { num: 38, folderId: 'f_2v2', title: '38. 2v2+2 Jokerit päädyissä', archetype: '2v2', dim: '26 x 18 m', players: '6 pelaajaa', pitch: 'zones_3', desc: '2v2 keskialueella päätyjokereiden avulla. Seinäsyötöistä päätyjokerin kautta syntyy maalipaikkoja.', coach: '• Pystyyn pelaaminen ja liike syötön jälkeen\n• Kääntyminen peliasennossa' },
+        { num: 39, folderId: 'f_2v2', title: '39. 2v2 Maalialueelle eteneminen', archetype: '2v2', dim: '25 x 16 m', players: '8 pelaajaa', pitch: 'box_m', desc: 'Maalin saa tehdä vain alueelta M. Korostaa kombinaatioita tiiviissä tilassa.', coach: '• Lyhyet seinäsyötöt ja harhautukset\n• Liike puolustajien selustaan' },
+        { num: 40, folderId: 'f_2v2', title: '40. 2v2 Puolustuspeli & prässin ajoitus', archetype: '2v2', dim: '24 x 18 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Harjoitellaan 1. puolustajan prässiä ja 2. puolustajan sijoittumista syöttölinjojen peittämiseksi.', coach: '• Yhtenäinen prässi\n• Puolten vaihto puolustettaessa' },
+        { num: 41, folderId: 'f_2v2', title: '41. 2v2 Tilanteenvaihto maalista', archetype: '2v2', dim: '25 x 18 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Kun joukkue tekee maalin, se jatkaa hyökkäämistä uutta kentälle tulevaa paria vastaan.', coach: '• Välitön ryhmittyminen maalin jälkeen\n• Korkea tempo' },
+
+        // 3vs2 / 2vs3 (42-45)
+        { num: 42, folderId: 'f_3v2_2v3', title: '42. 3v2 Ylivoimahyökkäys maalille', archetype: '3v2', dim: '30 x 22 m', players: '10 pelaajaa', pitch: 'green_full', desc: 'Kolme hyökkääjää hyökkää kahta puolustajaa vastaan. Tavoitteena hyödyntää leveys ja luoda laadukas maalipaikka.', coach: '• Kolmion muodostaminen (leveys + syvyys)\n• Nopea pallon liikuttaminen puolustajien ohi' },
+        { num: 43, folderId: 'f_3v2_2v3', title: '43. 2v3 Alivoimapuolustaminen & vastaisku', archetype: '2v3', dim: '30 x 22 m', players: '10 pelaajaa', pitch: 'green_full', desc: 'Kaksi puolustajaa puolustaa tiiviisti keskustaa kolmea hyökkääjää vastaan ja iskee riistosta vastahyökkäykseen.', coach: '• Keskustan suojaaminen ja hidastaminen\n• Nopea ensimmäinen syöttö riistosta' },
+        { num: 44, folderId: 'f_3v2_2v3', title: '44. 3v2 Keskialueen ylitys & viimeistely', archetype: '3v2', dim: '32 x 20 m', players: '10 pelaajaa', pitch: 'zones_3', desc: 'Hyökkäävä kolmikko etenee keskialueen läpi maalialueelle M kahden puolustajan estäessä.', coach: '• Taskuihin liikkuminen\n• Oikea-aikainen murtava syöttö' },
+        { num: 45, folderId: 'f_3v2_2v3', title: '45. 3v2 -> 2v3 Jatkuva pelitilanne', archetype: '3v2', dim: '32 x 22 m', players: '10 pelaajaa', pitch: 'green_full', desc: '3v2-hyökkäyksen päätyttyä yksi hyökkääjä poistuu ja peli kääntyy 2v3-asetelmana toiseen suuntaan.', coach: '• Reagointi pelin virtaukseen\n• Peliasento ja kommunikaatio' },
+
+        // 3vs3 (46-49)
+        { num: 46, folderId: 'f_3v3', title: '46. 3v3 Pienpeli isoihin maaleihin', archetype: '3v3', dim: '30 x 20 m', players: '8 pelaajaa (sis. MV)', pitch: 'green_full', desc: '3v3-pelimuoto maalivahdeilla. Erinomainen pelimuoto nuorille ikäluokille (P2016/T2014) pallokosketusten ja päätöksenteon maksimoimiseksi.', coach: '• Pelikolmio aina auki\n• Rohkea 1v1-haastaminen ja syöttöpeli\n• Kaikki hyökkäävät, kaikki puolustavat' },
+        { num: 47, folderId: 'f_3v3', title: '47. 3v3 Päätyaluepeli', archetype: '3v3', dim: '30 x 20 m', players: '6 pelaajaa', pitch: 'zones_3', desc: 'Maali tehdään kuljettamalla pallo hallitusti vastustajan päätyalueelle (Alue M) tai syöttämällä sinne juoksevalle pelaajalle.', coach: '• Tyhjän tilan tunnistaminen\n• Syöttölinjojen avaaminen liikkeellä' },
+        { num: 48, folderId: 'f_3v3', title: '48. 3v3+1 Jokeri keskellä', archetype: '3v3', dim: '30 x 22 m', players: '7 pelaajaa', pitch: 'green_full', desc: 'Jokeri pelaa aina pallollisen joukkueen puolella luoden 4v3-ylivoiman kentälle.', coach: '• Jokerin hyödyntäminen pelin kääntämisessä\n• Syöttösuuntien monipuolisuus' },
+        { num: 49, folderId: 'f_3v3', title: '49. 3v3 Neljän maalin peli', archetype: '3v3', dim: '28 x 22 m', players: '6 pelaajaa', pitch: 'green_full', desc: 'Kaksi pienmaalia molemmissa päädyissä. Kehittää pelin levittämistä ja painopisteen vaihtoa.', coach: '• Katse ylhäällä ennen syöttöä\n• Puolustusmuodon tiiviys' },
+
+        // 4vs3 / 3vs4 (50-53)
+        { num: 50, folderId: 'f_4v3_3v4', title: '50. 4v3 Pelin avaaminen & murtautuminen', archetype: '4v3', dim: '35 x 25 m', players: '9 pelaajaa', pitch: 'green_full', desc: 'Neljä hyökkääjää (esim. timanttimuodostelmassa) rakentaa peliä kolmea prässäävää puolustajaa vastaan.', coach: '• Timanttimuodon säilyttäminen (pohja, laidat, kärki)\n• Vapaan pelaajan löytäminen linjojen välistä' },
+        { num: 51, folderId: 'f_4v3_3v4', title: '51. 3v4 Korkea prässi & riistopeli', archetype: '4v3', dim: '35 x 25 m', players: '9 pelaajaa', pitch: 'green_full', desc: 'Kolme prässääjää ohjaa neljän pelaajan avauspelin laitaan ja pyrkii riistoon sekä nopeaan maalintekoon.', coach: '• Prässin laukaisumerkki (huono kosketus / syöttö laitaan)\n• Syöttösuuntien sulkeminen' },
+        { num: 52, folderId: 'f_4v3_3v4', title: '52. 4v3 Maalintekopeli boxissa', archetype: '4v3', dim: '32 x 25 m', players: '9 pelaajaa', pitch: 'box_m', desc: 'Hyökkäävä nelikko kierrättää palloa ja hakee murtautumisen alueelle M maalintekoon.', coach: '• Kärsivällisyys ja tempo\n• Laukausuhka ja paluupalloihin reagointi' },
+        { num: 53, folderId: 'f_4v3_3v4', title: '53. 4v3 + 3v4 Suunnanmuutospeli', archetype: '4v3', dim: '36 x 25 m', players: '9 pelaajaa', pitch: 'green_full', desc: 'Peli aaltoilee päästä päähän 4v3-ylivoimalla. Opettaa ylivoiman hyödyntämistä ja alivoimalla hidastamista.', coach: '• Nopea eteneminen riiston jälkeen\n• Organisoituminen puolustusmuotoon' },
+
+        // Kuljettaminen (54-60)
+        { num: 54, folderId: 'f_kuljettaminen', title: '54. Kuljettaminen & suunnanmuutokset', archetype: 'dribble', dim: '20 x 20 m', players: '8–12 pelaajaa', pitch: 'green_full', desc: 'Pelaajat kuljettavat palloa vapaassa tilassa, tekevät käännöksiä (sisäsyrjä, ulkosyrjä, pohjakäännös) ja kiihdyttävät tyhjään tilaan.', coach: '• Pehmeät kosketukset molemmilla jaloilla\n• Katse ylhäällä tilan havainnointiin' },
+        { num: 55, folderId: 'f_kuljettaminen', title: '55. Pujottelu & rytminvaihdos laukaukseen', archetype: 'dribble', dim: '25 x 15 m', players: '8–10 pelaajaa', pitch: 'green_full', desc: 'Pelaaja pujottelee keppien läpi tiheillä kosketuksilla, kiihdyttää ulos ja viimeistelee maaliin.', coach: '• Matala painopiste käännöksissä\n• Kiihdytys viimeisen kepin jälkeen' },
+        { num: 56, folderId: 'f_kuljettaminen', title: '56. Neljän nurkan kuljetuskisa', archetype: 'dribble', dim: '20 x 20 m', players: '8–12 pelaajaa', pitch: 'green_full', desc: 'Pelaajat kuljettavat palloja keskineliöstä omiin kulmapesiin. Kehittää vauhdikasta kuljettamista ja tilan havainnointia.', coach: '• Pitkä kuljetuskosketus tyhjään tilaan\n• Nopeat suunnanmuutokset ruuhkassa' },
+        { num: 57, folderId: 'f_kuljettaminen', title: '57. Kuljetusportit & harhautukset', archetype: 'dribble', dim: '24 x 18 m', players: '8–10 pelaajaa', pitch: 'green_full', desc: 'Kentällä on useita kartioportteja. Pelaaja harhauttaa ennen porttia ja kuljettaa siitä läpi keräten pisteitä.', coach: '• Erilaiset harhautukset ennen porttia\n• Vauhdin muutos portin jälkeen' },
+        { num: 58, folderId: 'f_kuljettaminen', title: '58. Pallon suojaus & käännös paineessa', archetype: 'dribble', dim: '18 x 18 m', players: '8 pelaajaa', pitch: 'green_full', desc: 'Pelaajat kuljettavat pienellä alueella varjostajan seuratessa ja harjoittelevat pallon suojaamista sekä käännöksiä.', coach: '• Vartalo pallon ja vastustajan väliin\n• Tunnustelu ja irtaantuminen vapaalle puolelle' },
+        { num: 59, folderId: 'f_kuljettaminen', title: '59. Kuljetusviesti & viimeistely', archetype: 'dribble', dim: '25 x 15 m', players: '8–12 pelaajaa', pitch: 'green_full', desc: 'Kaksi joukkuetta kilpailee kuljetusviestissä, joka päättyy tarkkaan laukaukseen pienmaaliin.', coach: '• Pallon hallinta kovassa vauhdissa\n• Rauhallisuus viimeistelyhetkellä' },
+        { num: 60, folderId: 'f_kuljettaminen', title: '60. Kuljetus läpi vyöhykkeiden', archetype: 'dribble', dim: '24 x 15 m', players: '8 pelaajaa', pitch: 'zones_3', desc: 'Pelaaja kuljettaa Alueelta A Alueen K läpi Alueelle M ja viimeistelee maaliin.', coach: '• Rytminvaihdos vyöhykerajoilla\n• Päättäväinen eteneminen kohti maalia' }
+      ];
+
+      const generatedCatalogDrills = catalogSpecs.map(spec => buildGeneratedDrillFromSpec(spec));
+
+      const allMap = new Map();
+      generatedCatalogDrills.forEach(d => {
+        const num = parseInt(d.title.split('.')[0], 10);
+        allMap.set(num, d);
+      });
+      detailed2v1Drills.forEach(d => {
+        const num = parseInt(d.title.split('.')[0], 10);
+        allMap.set(num, d);
+      });
+
+      const sortedDrills = Array.from(allMap.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(entry => entry[1]);
+
+      return {
+        folders,
+        drills: sortedDrills,
+        activeDrillId: 'drill_34',
+        expandedFolders: {
+          f_1v1: false,
+          f_2v1_1v2: true,
+          f_2v2: false,
+          f_3v2_2v3: false,
+          f_3v3: false,
+          f_4v3_3v4: false,
+          f_kuljettaminen: false,
+          f_p2016: true,
+          f_t2014: true
+        }
+      };
+    }
+
+    function buildGeneratedDrillFromSpec(spec) {
+      const base = {
+        id: 'drill_' + spec.num,
+        folderId: spec.folderId,
+        title: spec.title,
+        author: 'SJK-j Harjoitepankki',
+        ageGroup: 'P2016 / T2014 / Juniorit',
+        pitchType: spec.pitch || 'green_full',
+        duration: '12–15 min',
+        players: spec.players,
+        dimensions: spec.dim,
+        goals: 'Normaali + pienmaalit',
+        description: spec.desc,
+        coachingPoints: spec.coach,
+        steps: []
+      };
+
+      if (spec.archetype === '1v1') {
+        base.steps = [
+          {
+            id: 's1',
+            note: 'Vaihe 1: Hyökkääjä kuljettaa kohti puolustajaa',
+            items: [
+              { id: 'a1', type: 'attacker', x: 22, y: 50, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 25, y: 50 },
+              { id: 'd1', type: 'defender', x: 56, y: 50, label: 'P1' },
+              { id: 'gk1', type: 'gk', x: 86, y: 50, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+              { id: 'gm1', type: 'goal_mini', x: 14, y: 24, rot: 270 },
+              { id: 'gm2', type: 'goal_mini', x: 14, y: 76, rot: 270 }
+            ],
+            arrows: [{ id: 'ar1', type: 'action_dribble', x1: 25, y1: 50, x2: 46, y2: 50 }]
+          },
+          {
+            id: 's2',
+            note: 'Vaihe 2: Harhautus tyhjään tilaan ja viimeistely maaliin',
+            items: [
+              { id: 'a1', type: 'attacker', x: 66, y: 36, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 90, y: 48 },
+              { id: 'd1', type: 'defender', x: 55, y: 56, label: 'P1' },
+              { id: 'gk1', type: 'gk', x: 86, y: 49, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+              { id: 'gm1', type: 'goal_mini', x: 14, y: 24, rot: 270 },
+              { id: 'gm2', type: 'goal_mini', x: 14, y: 76, rot: 270 }
+            ],
+            arrows: [
+              { id: 'ar2', type: 'action_dribble', x1: 46, y1: 50, x2: 66, y2: 36 },
+              { id: 'ar3', type: 'action_shot', x1: 66, y1: 36, x2: 90, y2: 48 }
+            ]
+          }
+        ];
+      } else if (spec.archetype === '2v1' || spec.archetype === '1v2') {
+        base.steps = [
+          {
+            id: 's1',
+            note: 'Vaihe 1: Pallollinen houkuttelee puolustajan, tukipelaaja avaa syöttölinjan',
+            items: [
+              { id: 'a1', type: 'attacker', x: 26, y: 65, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 29, y: 65 },
+              { id: 'a2', type: 'attacker', x: 32, y: 32, label: 'H2' },
+              { id: 'd1', type: 'defender', x: 54, y: 50, label: 'P1' },
+              { id: 'gk1', type: 'gk', x: 86, y: 50, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+              { id: 'gm1', type: 'goal_mini', x: 14, y: 24, rot: 270 },
+              { id: 'gm2', type: 'goal_mini', x: 14, y: 76, rot: 270 }
+            ],
+            arrows: [
+              { id: 'ar1', type: 'action_dribble', x1: 29, y1: 65, x2: 48, y2: 62 },
+              { id: 'ar2', type: 'action_run', x1: 32, y1: 32, x2: 58, y2: 32 }
+            ]
+          },
+          {
+            id: 's2',
+            note: 'Vaihe 2: Syöttö tyhjään tilaan ja laukaus maaliin',
+            items: [
+              { id: 'a1', type: 'attacker', x: 52, y: 62, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 90, y: 48 },
+              { id: 'a2', type: 'attacker', x: 66, y: 34, label: 'H2' },
+              { id: 'd1', type: 'defender', x: 56, y: 54, label: 'P1' },
+              { id: 'gk1', type: 'gk', x: 86, y: 49, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+              { id: 'gm1', type: 'goal_mini', x: 14, y: 24, rot: 270 },
+              { id: 'gm2', type: 'goal_mini', x: 14, y: 76, rot: 270 }
+            ],
+            arrows: [
+              { id: 'ar3', type: 'action_pass', x1: 52, y1: 62, x2: 66, y2: 34 },
+              { id: 'ar4', type: 'action_shot', x1: 66, y1: 34, x2: 90, y2: 48 }
+            ]
+          }
+        ];
+      } else if (spec.archetype === '2v2' || spec.archetype === '3v2' || spec.archetype === '2v3' || spec.archetype === '3v3' || spec.archetype === '4v3') {
+        base.steps = [
+          {
+            id: 's1',
+            note: 'Vaihe 1: Pelin avaaminen ja syöttösuuntien luominen',
+            items: [
+              { id: 'gk1', type: 'gk', x: 13, y: 50, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 8, y: 50, rot: 270 },
+              { id: 'a1', type: 'attacker', x: 30, y: 50, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 33, y: 50 },
+              { id: 'a2', type: 'attacker', x: 44, y: 26, label: 'H2' },
+              { id: 'a3', type: 'attacker', x: 44, y: 74, label: 'H3' },
+              { id: 'd1', type: 'defender', x: 56, y: 42, label: 'P1' },
+              { id: 'd2', type: 'defender', x: 56, y: 60, label: 'P2' },
+              { id: 'gk2', type: 'gk', x: 86, y: 50, label: 'MV' },
+              { id: 'g2', type: 'goal_5x2', x: 91, y: 50, rot: 90 }
+            ],
+            arrows: [
+              { id: 'ar1', type: 'action_pass', x1: 33, y1: 50, x2: 44, y2: 26 },
+              { id: 'ar2', type: 'action_run', x1: 44, y1: 74, x2: 66, y2: 68 }
+            ]
+          },
+          {
+            id: 's2',
+            note: 'Vaihe 2: Painopisteen vaihto ja viimeistely maalipaikasta',
+            items: [
+              { id: 'gk1', type: 'gk', x: 13, y: 50, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 8, y: 50, rot: 270 },
+              { id: 'a1', type: 'attacker', x: 48, y: 48, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 90, y: 52 },
+              { id: 'a2', type: 'attacker', x: 56, y: 28, label: 'H2' },
+              { id: 'a3', type: 'attacker', x: 70, y: 64, label: 'H3' },
+              { id: 'd1', type: 'defender', x: 60, y: 36, label: 'P1' },
+              { id: 'd2', type: 'defender', x: 64, y: 54, label: 'P2' },
+              { id: 'gk2', type: 'gk', x: 86, y: 51, label: 'MV' },
+              { id: 'g2', type: 'goal_5x2', x: 91, y: 50, rot: 90 }
+            ],
+            arrows: [
+              { id: 'ar3', type: 'action_pass', x1: 56, y1: 28, x2: 70, y2: 64 },
+              { id: 'ar4', type: 'action_shot', x1: 70, y1: 64, x2: 90, y2: 52 }
+            ]
+          }
+        ];
+      } else {
+        base.steps = [
+          {
+            id: 's1',
+            note: 'Vaihe 1: Pujottelukuljetus keppien läpi tiheillä kosketuksilla',
+            items: [
+              { id: 'a1', type: 'attacker', x: 18, y: 50, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 21, y: 50 },
+              { id: 'p1', type: 'pole', x: 35, y: 44 },
+              { id: 'p2', type: 'pole', x: 48, y: 56 },
+              { id: 'p3', type: 'pole', x: 61, y: 44 },
+              { id: 'gk1', type: 'gk', x: 86, y: 50, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 }
+            ],
+            arrows: [{ id: 'ar1', type: 'action_dribble', x1: 21, y1: 50, x2: 64, y2: 46 }]
+          },
+          {
+            id: 's2',
+            note: 'Vaihe 2: Rytminvaihdos viimeisen kepin jälkeen ja laukaus maaliin',
+            items: [
+              { id: 'a1', type: 'attacker', x: 68, y: 48, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 90, y: 49 },
+              { id: 'p1', type: 'pole', x: 35, y: 44 },
+              { id: 'p2', type: 'pole', x: 48, y: 56 },
+              { id: 'p3', type: 'pole', x: 61, y: 44 },
+              { id: 'gk1', type: 'gk', x: 86, y: 50, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 }
+            ],
+            arrows: [{ id: 'ar2', type: 'action_shot', x1: 68, y1: 48, x2: 90, y2: 49 }]
+          }
+        ];
+      }
+
+      return base;
+    }
+
+    // =========================================================================
+    // 2. SOVELUKSEN TILA JA ALUSTUS
+    // =========================================================================
+    let appState = loadInitialState();
+    let currentStepIndex = 0;
+    let activeTool = 'select';
+    let selectedItemId = null;
+    let selectedArrowId = null;
+
+    // Piirto- ja raahaustila
+    let isDragging = false;
+    let isRotatingHandle = false;
+    let dragOffset = { x: 0, y: 0 };
+    let isDrawingArrow = false;
+    let arrowDraft = null;
+
+    // Animaatiotila
+    let isPlaying = false;
+    let animSpeedMode = 'normal';
+    let animStartTime = null;
+    let animFrameId = null;
+    let animProgress = 0;
+
+    const SPEED_DURATIONS_MS = {
+      slow: 2600,
+      normal: 1600,
+      fast: 950
+    };
+
+    function loadInitialState() {
+      try {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith('#drill=')) {
+          const encoded = hash.replace('#drill=', '');
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (decoded && decoded.title && Array.isArray(decoded.steps)) {
+            const base = loadFromLocalStorage() || buildInitialSeedData();
+            const sharedId = 'shared_' + Date.now();
+            decoded.id = sharedId;
+            decoded.folderId = base.folders[0]?.id || 'f_2v1_1v2';
+            base.drills.unshift(decoded);
+            base.activeDrillId = sharedId;
+            setTimeout(() => showToast('Jaettu harjoite ladattu kentälle! Voit kopioida sen omaan kansioosi.'), 400);
+            return base;
+          }
+        }
+      } catch (e) {
+        console.warn('Jakolinkin luku epäonnistui', e);
+      }
+
+      const saved = loadFromLocalStorage();
+      if (saved && Array.isArray(saved.folders) && Array.isArray(saved.drills) && saved.drills.length > 0) {
+        return saved;
+      }
+      return buildInitialSeedData();
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveCurrentState(notify = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (notify) showToast('Harjoite tallennettu SJK-j pankkiin!');
+      } catch (e) {
+        showToast('Tallennus epäonnistui (selaimen muisti täynnä).', true);
+      }
+    }
+
+    function getActiveDrill() {
+      return appState.drills.find(d => d.id === appState.activeDrillId) || appState.drills[0];
+    }
+
+    function getCurrentStep() {
+      const drill = getActiveDrill();
+      if (!drill.steps || drill.steps.length === 0) {
+        drill.steps = [{ id: 's1', note: 'Vaihe 1', items: [], arrows: [] }];
+      }
+      if (currentStepIndex >= drill.steps.length) currentStepIndex = drill.steps.length - 1;
+      if (currentStepIndex < 0) currentStepIndex = 0;
+      return drill.steps[currentStepIndex];
+    }
+
+    // =========================================================================
+    // 3. KÄYTTÖLIITTYMÄN PÄIVITYS (KANSIOT, TIEDOT, VAIHEET)
+    // =========================================================================
+    function renderAll() {
+      renderSidebar();
+      renderDrillDetails();
+      renderStepTabs();
+      updateSelectedTextEditorUI();
+      drawPitch();
+      document.getElementById('total-drills-badge').textContent = appState.drills.length;
+    }
+
+    function renderSidebar() {
+      const treeEl = document.getElementById('folder-tree');
+      const query = (document.getElementById('sidebar-search')?.value || '').trim().toLowerCase();
+      treeEl.innerHTML = '';
+
+      const renderFolderNode = (folder, depth = 0) => {
+        const childFolders = appState.folders.filter(f => f.parentId === folder.id);
+        const folderDrills = appState.drills.filter(d => d.folderId === folder.id);
+
+        const matchingDrills = query
+          ? folderDrills.filter(d => d.title.toLowerCase().includes(query) || (d.ageGroup || '').toLowerCase().includes(query))
+          : folderDrills;
+
+        const folderMatches = !query || folder.name.toLowerCase().includes(query) || matchingDrills.length > 0;
+        if (!folderMatches && childFolders.length === 0) return '';
+
+        const isExpanded = query ? true : !!appState.expandedFolders[folder.id];
+
+        let html = `
+          <div class="rounded-xl bg-zinc-950/70 border border-zinc-800/80 overflow-hidden" style="margin-left: ${depth * 10}px">
+            <div class="group flex items-center justify-between px-2.5 py-2 hover:bg-zinc-900 cursor-pointer transition" onclick="toggleFolderExpand('${folder.id}')">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-amber-400 text-xs">${isExpanded ? '📂' : '📁'}</span>
+                <span class="text-xs font-bold text-zinc-200 truncate">${escapeHtml(folder.name)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="event.stopPropagation(); openEditFolderModal('${folder.id}')" title="Muokkaa tai poista kansio" class="opacity-75 hover:opacity-100 px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-[10px] text-amber-400 transition">
+                  ✏️
+                </button>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-zinc-900 text-zinc-400">${folderDrills.length}</span>
+              </div>
+            </div>
+        `;
+
+        if (isExpanded) {
+          html += `<div class="px-2 pb-2 space-y-1">`;
+          if (matchingDrills.length === 0 && childFolders.length === 0) {
+            html += `<div class="text-[11px] text-zinc-500 italic px-2 py-1">Ei harjoitteita vielä</div>`;
+          }
+          matchingDrills.forEach(drill => {
+            const isActive = drill.id === appState.activeDrillId;
+            html += `
+              <button onclick="selectDrill('${drill.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition ${
+                isActive
+                  ? 'bg-amber-500 text-zinc-950 font-bold shadow-sm'
+                  : 'text-zinc-300 hover:bg-zinc-900 hover:text-white'
+              }">
+                <span class="truncate">${escapeHtml(drill.title)}</span>
+                <span class="text-[10px] opacity-75 shrink-0">${drill.steps?.length || 1}v</span>
+              </button>
+            `;
+          });
+          childFolders.forEach(cf => {
+            html += renderFolderNode(cf, depth + 1);
+          });
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+        return html;
+      };
+
+      const rootFolders = appState.folders.filter(f => !f.parentId);
+      treeEl.innerHTML = rootFolders.map(f => renderFolderNode(f, 0)).join('');
+    }
+
+    function toggleFolderExpand(folderId) {
+      appState.expandedFolders[folderId] = !appState.expandedFolders[folderId];
+      renderSidebar();
+    }
+
+    function selectDrill(drillId) {
+      stopAnimation();
+      appState.activeDrillId = drillId;
+      currentStepIndex = 0;
+      selectedItemId = null;
+      selectedArrowId = null;
+      saveCurrentState(false);
+      renderAll();
+    }
+
+    function renderDrillDetails() {
+      const drill = getActiveDrill();
+      const folder = appState.folders.find(f => f.id === drill.folderId);
+      document.getElementById('active-folder-breadcrumb').textContent = folder ? folder.name : 'Harjoitepankki';
+      document.getElementById('active-author-badge').textContent = drill.author || 'SJK-j Coaching Lab';
+      document.getElementById('drill-title-input').value = drill.title || '';
+      document.getElementById('pitch-type-select').value = drill.pitchType || 'green_full';
+      document.getElementById('drill-age-input').value = drill.ageGroup || '';
+      document.getElementById('drill-duration-input').value = drill.duration || '';
+      document.getElementById('drill-players-input').value = drill.players || '';
+      document.getElementById('drill-dimensions-input').value = drill.dimensions || '';
+      document.getElementById('drill-goals-input').value = drill.goals || '';
+      document.getElementById('drill-desc-input').value = drill.description || '';
+      document.getElementById('drill-coaching-input').value = drill.coachingPoints || '';
+
+      const step = getCurrentStep();
+      document.getElementById('step-note-input').value = step.note || '';
+    }
+
+    function updateDrillMeta(field, value) {
+      const drill = getActiveDrill();
+      drill[field] = value;
+      saveCurrentState(false);
+      if (field === 'title') renderSidebar();
+      if (field === 'pitchType') drawPitch();
+    }
+
+    function updateCurrentStepNote(val) {
+      const step = getCurrentStep();
+      step.note = val;
+      saveCurrentState(false);
+    }
+
+    function renderStepTabs() {
+      const drill = getActiveDrill();
+      const container = document.getElementById('step-tabs');
+      container.innerHTML = drill.steps.map((s, idx) => {
+        const active = idx === currentStepIndex && !isPlaying;
+        return `
+          <button onclick="switchStep(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+            active
+              ? 'bg-amber-500 text-zinc-950 shadow-sm'
+              : 'bg-zinc-950 text-zinc-400 hover:text-white border border-zinc-800'
+          }">
+            Vaihe ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchStep(idx) {
+      stopAnimation();
+      currentStepIndex = idx;
+      selectedItemId = null;
+      selectedArrowId = null;
+      updateSelectedTextEditorUI();
+      renderDrillDetails();
+      renderStepTabs();
+      drawPitch();
+    }
+
+    function addStep(copyCurrent = true) {
+      stopAnimation();
+      const drill = getActiveDrill();
+      const current = getCurrentStep();
+      const newIndex = drill.steps.length + 1;
+      const clonedItems = copyCurrent ? JSON.parse(JSON.stringify(current.items)) : [];
+      const newStep = {
+        id: 'step_' + Date.now(),
+        note: `Vaihe ${newIndex}`,
+        items: clonedItems,
+        arrows: []
+      };
+      drill.steps.push(newStep);
+      currentStepIndex = drill.steps.length - 1;
+      saveCurrentState(false);
+      renderAll();
+      showToast(`Vaihe ${newIndex} lisätty — siirrä pelaajia ja palloa uuteen asemaan!`);
+    }
+
+    function deleteCurrentStep() {
+      const drill = getActiveDrill();
+      if (drill.steps.length <= 1) {
+        showToast('Harjoitteessa täytyy olla vähintään yksi vaihe.', true);
+        return;
+      }
+      stopAnimation();
+      drill.steps.splice(currentStepIndex, 1);
+      currentStepIndex = Math.max(0, currentStepIndex - 1);
+      saveCurrentState(false);
+      renderAll();
+      showToast('Vaihe poistettu.');
+    }
+
+    // =========================================================================
+    // 4. TYÖKALUT & KENTÄN INTERAKTIOT
+    // =========================================================================
+    const TOOL_NAMES = {
+      select: 'Siirrä / Muokkaa (valitse maali ja käännä ← / → nuolinäppäimillä)',
+      attacker: 'Hyökkääjä (Punainen)',
+      defender: 'Puolustaja (Sininen)',
+      joker: 'Jokeri (Kulta)',
+      gk: 'Maalivahti (Musta)',
+      coach: 'Valmentaja (V)',
+      ball: 'Pallo',
+      goal_5x2: '5x2 Maali',
+      goal_mini: 'Pienmaali (Teku)',
+      cone: 'Kartio',
+      pole: 'Tolppa / Pujottelukeppi',
+      dashed_line: 'Katkoviiva (vedä kentälle rajataksesi alueita)',
+      text_box: 'Tekstilaatikko (klikkaa kenttää lisätäksesi esim. Alue A / Alue B)',
+      action_pass: 'Syöttö (yhtenäinen viiva)',
+      action_dribble: 'Kuljetus (aaltoviiva)',
+      action_run: 'Liike (katkoviiva)',
+      action_shot: 'Laukaus (paksu nuoli)'
+    };
+
+    function selectTool(tool) {
+      activeTool = tool;
+      const labelEl = document.getElementById('active-tool-label');
+      if (labelEl) {
+        labelEl.textContent = 'Valittu: ' + (TOOL_NAMES[tool] || tool);
+      }
+
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tool') === tool;
+        if (isCurrent) {
+          btn.className = 'tool-btn px-2 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-1 transition';
+        } else {
+          btn.className = 'tool-btn px-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1 transition';
+        }
+      });
+
+      canvas.style.cursor = tool === 'select' ? 'grab' : 'crosshair';
+    }
+
+    function updateSelectedTextEditorUI() {
+      const editorBox = document.getElementById('selected-text-editor');
+      const inputEl = document.getElementById('selected-text-input');
+      if (!editorBox || !inputEl) return;
+      if (!selectedItemId) {
+        editorBox.classList.add('hidden');
+        return;
+      }
+      const step = getCurrentStep();
+      const item = step.items.find(i => i.id === selectedItemId);
+      if (item && item.type === 'text_box') {
+        editorBox.classList.remove('hidden');
+        inputEl.value = item.label || '';
+      } else {
+        editorBox.classList.add('hidden');
+      }
+    }
+
+    function updateSelectedTextLabel(newText) {
+      if (!selectedItemId) return;
+      const step = getCurrentStep();
+      const item = step.items.find(i => i.id === selectedItemId);
+      if (item && item.type === 'text_box') {
+        item.label = newText;
+        saveCurrentState(false);
+        drawPitch();
+      }
+    }
+
+    function rotateSelectedItem(delta = 15) {
+      if (!selectedItemId) {
+        showToast('Valitse ensin maali tai kohde kentältä (klikkaa sitä).', true);
+        return;
+      }
+      const step = getCurrentStep();
+      const item = step.items.find(i => i.id === selectedItemId);
+      if (item) {
+        item.rot = (((item.rot || 0) + delta) % 360 + 360) % 360;
+        saveCurrentState(false);
+        drawPitch();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (!selectedItemId) return;
+
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const stepDeg = e.shiftKey ? 45 : 5;
+        rotateSelectedItem(e.key === 'ArrowRight' ? stepDeg : -stepDeg);
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        deleteSelectedItem();
+      }
+    });
+
+    function deleteSelectedItem() {
+      const step = getCurrentStep();
+      if (selectedItemId) {
+        step.items = step.items.filter(i => i.id !== selectedItemId);
+        selectedItemId = null;
+        updateSelectedTextEditorUI();
+        saveCurrentState(false);
+        drawPitch();
+        showToast('Kohde poistettu kentältä.');
+        return;
+      }
+      if (selectedArrowId) {
+        step.arrows = step.arrows.filter(a => a.id !== selectedArrowId);
+        selectedArrowId = null;
+        saveCurrentState(false);
+        drawPitch();
+        showToast('Viiva / nuoli poistettu.');
+        return;
+      }
+      showToast('Klikkaa ensin poistettavaa kohdetta tai viivaa kentällä.', true);
+    }
+
+    // =========================================================================
+    // 5. KENTÄN PIIRTÄMINEN (CANVAS) & SULAVA NUOLETON ANIMAATIO
+    // =========================================================================
+    const canvas = document.getElementById('pitch-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const wrapper = document.getElementById('pitch-wrapper');
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawPitch();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawPitch() {
+      const w = canvas.width / (window.devicePixelRatio || 1);
+      const h = canvas.height / (window.devicePixelRatio || 1);
+      if (!w || !h) return;
+
+      const drill = getActiveDrill();
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Nurmipohja (raidat)
+      const stripeCount = 10;
+      const stripeW = w / stripeCount;
+      for (let i = 0; i < stripeCount; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#15803d' : '#166534';
+        ctx.fillRect(i * stripeW, 0, stripeW + 1, h);
+      }
+
+      const isVerticalPitch = drill.pitchType === 'half_vertical' || drill.pitchType === 'full_vertical';
+      const padX = isVerticalPitch ? w * 0.16 : w * 0.06;
+      const padY = h * 0.08;
+      const fieldW = w - padX * 2;
+      const fieldH = h - padY * 2;
+
+      // 2. Erikoisalueet kenttäpohjan mukaan
+      if (drill.pitchType === 'zones_2') {
+        const zW = fieldW / 2;
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillRect(padX, padY, zW, fieldH);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.09)';
+        ctx.fillRect(padX + zW, padY, zW, fieldH);
+
+        ctx.save();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(padX + zW, padY);
+        ctx.lineTo(padX + zW, padY + fieldH);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('← Alue A →', padX + zW * 0.5, padY - 8);
+        ctx.fillText('← Alue B →', padX + zW * 1.5, padY - 8);
+      } else if (drill.pitchType === 'zones_3') {
+        const zW = fieldW / 3;
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillRect(padX, padY, zW, fieldH);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+        ctx.fillRect(padX + zW * 2, padY, zW, fieldH);
+
+        ctx.save();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 2;
+        [1, 2].forEach(idx => {
+          ctx.beginPath();
+          ctx.moveTo(padX + zW * idx, padY);
+          ctx.lineTo(padX + zW * idx, padY + fieldH);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('← Alue A →', padX + zW * 0.5, padY - 8);
+        ctx.fillText('← Alue K →', padX + zW * 1.5, padY - 8);
+        ctx.fillText('← Alue M →', padX + zW * 2.5, padY - 8);
+      } else if (drill.pitchType === 'box_m') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.fillRect(padX + fieldW * 0.65, padY + fieldH * 0.15, fieldW * 0.35, fieldH * 0.7);
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(padX + fieldW * 0.65, padY + fieldH * 0.15, fieldW * 0.35, fieldH * 0.7);
+        ctx.restore();
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText('Alue M', padX + fieldW * 0.82, padY + fieldH * 0.12);
+      } else if (drill.pitchType === 'lanes_2v1') {
+        ctx.save();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.30, h * 0.62);
+        ctx.lineTo(w * 0.49, h * 0.94);
+        ctx.lineTo(w * 0.95, h * 0.62);
+        ctx.lineTo(w * 0.95, h * 0.38);
+        ctx.lineTo(w * 0.30, h * 0.62);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.58, h * 0.52);
+        ctx.lineTo(w * 0.74, h * 0.77);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText('Alue 1', w * 0.60, h * 0.90);
+        ctx.fillText('Alue 2', w * 0.83, h * 0.76);
+      }
+
+      // 3. Kentän ulkorajat & viivat (vaakataso vs pystysuunta)
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(padX, padY, fieldW, fieldH);
+
+      if (drill.pitchType === 'half_vertical') {
+        const penW = fieldW * 0.56;
+        const penH = fieldH * 0.28;
+        ctx.strokeRect(padX + (fieldW - penW) / 2, padY, penW, penH);
+        const sixW = fieldW * 0.26;
+        const sixH = fieldH * 0.11;
+        ctx.strokeRect(padX + (fieldW - sixW) / 2, padY, sixW, sixH);
+        ctx.beginPath();
+        ctx.arc(padX + fieldW / 2, padY + fieldH, Math.min(fieldW, fieldH) * 0.18, Math.PI, 0);
+        ctx.stroke();
+      } else if (drill.pitchType === 'full_vertical') {
+        ctx.beginPath();
+        ctx.moveTo(padX, padY + fieldH / 2);
+        ctx.lineTo(padX + fieldW, padY + fieldH / 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(padX + fieldW / 2, padY + fieldH / 2, Math.min(fieldW, fieldH) * 0.14, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const penW = fieldW * 0.52;
+        const penH = fieldH * 0.16;
+        ctx.strokeRect(padX + (fieldW - penW) / 2, padY, penW, penH);
+        ctx.strokeRect(padX + (fieldW - penW) / 2, padY + fieldH - penH, penW, penH);
+      } else {
+        if (drill.pitchType !== 'zones_2') {
+          ctx.beginPath();
+          ctx.moveTo(padX + fieldW / 2, padY);
+          ctx.lineTo(padX + fieldW / 2, padY + fieldH);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(padX + fieldW / 2, padY + fieldH / 2, Math.min(fieldW, fieldH) * 0.14, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        if (drill.pitchType === 'green_full') {
+          const penW = fieldW * 0.14;
+          const penH = fieldH * 0.48;
+          ctx.strokeRect(padX, padY + (fieldH - penH) / 2, penW, penH);
+          ctx.strokeRect(padX + fieldW - penW, padY + (fieldH - penH) / 2, penW, penH);
+        }
+      }
+
+      // SJK-j vesileima kentän oikeaan yläkulmaan
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.font = '800 11px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('SJK-j COACHING LAB', padX + fieldW - 8, padY + 16);
+      ctx.restore();
+
+      // 4. Haetaan piirrettävät kohteet
+      const { itemsToDraw, arrowsToDraw } = getInterpolatedFrameData();
+
+      // 5. Piirretään alueiden rajauskatkoviivat aina ja pelaajan nuolet kun ei toisteta
+      if (arrowsToDraw && arrowsToDraw.length > 0) {
+        arrowsToDraw.forEach(arrow => {
+          if (arrow.type === 'dashed_line') {
+            drawActionArrow(arrow, w, h, !isPlaying && arrow.id === selectedArrowId);
+          } else if (!isPlaying) {
+            drawActionArrow(arrow, w, h, arrow.id === selectedArrowId);
+          }
+        });
+      }
+
+      if (!isPlaying && isDrawingArrow && arrowDraft) {
+        drawActionArrow(arrowDraft, w, h, true);
+      }
+
+      // 6. Piirretään kenttäkohteet
+      const order = { goal_5x2: 1, goal_mini: 2, text_box: 2, cone: 3, pole: 4, attacker: 5, defender: 6, joker: 7, coach: 7, gk: 8, ball: 9 };
+      const sortedItems = [...itemsToDraw].sort((a, b) => (order[a.type] || 5) - (order[b.type] || 5));
+
+      sortedItems.forEach(item => {
+        drawPitchItem(item, w, h, !isPlaying && item.id === selectedItemId);
+      });
+    }
+
+    function getInterpolatedFrameData() {
+      const drill = getActiveDrill();
+      if (!isPlaying || drill.steps.length < 2) {
+        const step = getCurrentStep();
+        return { itemsToDraw: step.items || [], arrowsToDraw: step.arrows || [] };
+      }
+
+      const maxIdx = drill.steps.length - 1;
+      const clamped = Math.min(Math.max(animProgress, 0), maxIdx);
+      const idxA = Math.floor(clamped);
+      const idxB = Math.min(idxA + 1, maxIdx);
+      const rawT = clamped - idxA;
+
+      const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+
+      const stepA = drill.steps[idxA];
+      const stepB = drill.steps[idxB];
+
+      const interpolatedItems = stepA.items.map(itemA => {
+        const itemB = stepB.items.find(b => b.id === itemA.id);
+        if (!itemB) return itemA;
+        return {
+          ...itemA,
+          x: itemA.x + (itemB.x - itemA.x) * t,
+          y: itemA.y + (itemB.y - itemA.y) * t
+        };
+      });
+
+      const boundaryLines = (stepA.arrows || []).filter(a => a.type === 'dashed_line');
+      return { itemsToDraw: interpolatedItems, arrowsToDraw: boundaryLines };
+    }
+
+    function drawPitchItem(item, w, h, isSelected) {
+      const px = (item.x / 100) * w;
+      const py = (item.y / 100) * h;
+
+      ctx.save();
+      ctx.translate(px, py);
+
+      if (isSelected) {
+        ctx.beginPath();
+        ctx.arc(0, 0, 24, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 360° kääntökahva
+        const rotRad = ((item.rot || 0) * Math.PI) / 180;
+        const hx = Math.sin(rotRad) * 34;
+        const hy = -Math.cos(rotRad) * 34;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(hx, hy);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(hx, hy, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
+        ctx.strokeStyle = '#09090b';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      if (item.rot) {
+        ctx.rotate((item.rot * Math.PI) / 180);
+      }
+
+      switch (item.type) {
+        case 'attacker':
+        case 'defender':
+        case 'joker':
+        case 'coach':
+        case 'gk': {
+          const colors = {
+            attacker: { fill: '#ef4444', stroke: '#ffffff', text: '#ffffff' },
+            defender: { fill: '#0ea5e9', stroke: '#ffffff', text: '#ffffff' },
+            joker: { fill: '#f59e0b', stroke: '#09090b', text: '#09090b' },
+            coach: { fill: '#059669', stroke: '#fbbf24', text: '#ffffff' },
+            gk: { fill: '#18181b', stroke: '#fbbf24', text: '#fbbf24' }
+          };
+          const c = colors[item.type] || colors.attacker;
+          ctx.beginPath();
+          ctx.arc(2, 3, 14, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0,0,0,0.35)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, 14, 0, Math.PI * 2);
+          ctx.fillStyle = c.fill;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = c.stroke;
+          ctx.stroke();
+
+          if (item.label) {
+            ctx.fillStyle = c.text;
+            ctx.font = 'bold 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(item.label, 0, 0.5);
+          }
+          break;
+        }
+
+        case 'ball': {
+          ctx.beginPath();
+          ctx.arc(1, 2, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0,0,0,0.4)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = '#09090b';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#09090b';
+          ctx.fill();
+          break;
+        }
+
+        case 'goal_5x2': {
+          const gw = 54;
+          const gd = 16;
+          ctx.fillStyle = 'rgba(255,255,255,0.25)';
+          ctx.fillRect(-gw / 2, -gd / 2, gw, gd);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(-gw / 2, -gd / 2, gw, gd);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+          for (let gx = -gw / 2 + 9; gx < gw / 2; gx += 9) {
+            ctx.beginPath();
+            ctx.moveTo(gx, -gd / 2);
+            ctx.lineTo(gx, gd / 2);
+            ctx.stroke();
+          }
+          break;
+        }
+
+        case 'goal_mini': {
+          const mw = 32;
+          const md = 11;
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.25)';
+          ctx.fillRect(-mw / 2, -md / 2, mw, md);
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(-mw / 2, -md / 2, mw, md);
+          break;
+        }
+
+        case 'cone': {
+          ctx.beginPath();
+          ctx.moveTo(0, -8);
+          ctx.lineTo(7, 6);
+          ctx.lineTo(-7, 6);
+          ctx.closePath();
+          ctx.fillStyle = '#f97316';
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          break;
+        }
+
+        case 'pole': {
+          ctx.beginPath();
+          ctx.arc(0, 5, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#18181b';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(0, 5);
+          ctx.lineTo(0, -14);
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          break;
+        }
+
+        case 'text_box': {
+          const label = item.label || 'Alue A';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          const textMetrics = ctx.measureText(label);
+          const boxW = Math.max(64, textMetrics.width + 20);
+          const boxH = 26;
+
+          ctx.fillStyle = 'rgba(9, 9, 11, 0.82)';
+          ctx.strokeStyle = isSelected ? '#fbbf24' : 'rgba(255, 255, 255, 0.75)';
+          ctx.lineWidth = isSelected ? 2 : 1.5;
+
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, 7);
+          } else {
+            ctx.rect(-boxW / 2, -boxH / 2, boxW, boxH);
+          }
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, 0, 0.5);
+          break;
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawActionArrow(arrow, w, h, isSelected) {
+      const x1 = (arrow.x1 / 100) * w;
+      const y1 = (arrow.y1 / 100) * h;
+      const x2 = (arrow.x2 / 100) * w;
+      const y2 = (arrow.y2 / 100) * h;
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 6) return;
+
+      const angle = Math.atan2(dy, dx);
+      ctx.save();
+
+      if (arrow.type === 'dashed_line') {
+        ctx.strokeStyle = isSelected ? '#fbbf24' : 'rgba(255, 255, 255, 0.92)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      ctx.strokeStyle = isSelected ? '#fbbf24' : '#ffffff';
+      ctx.fillStyle = isSelected ? '#fbbf24' : '#ffffff';
+      ctx.lineWidth = arrow.type === 'action_shot' ? 3.5 : 2.2;
+
+      if (arrow.type === 'action_run') {
+        ctx.setLineDash([7, 5]);
+      } else if (arrow.type === 'action_dribble') {
+        ctx.beginPath();
+        const steps = Math.max(8, Math.floor(len / 5));
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const bx = x1 + dx * t;
+          const by = y1 + dy * t;
+          const perp = Math.sin(t * Math.PI * (len / 12)) * 4;
+          const px = bx - Math.sin(angle) * perp;
+          const py = by + Math.cos(angle) * perp;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      if (arrow.type !== 'action_dribble') {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      ctx.setLineDash([]);
+      const headLen = arrow.type === 'action_shot' ? 13 : 10;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (arrow.type === 'action_shot') {
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 6. HIIRI- JA KOSKETUSTAPAHTUMAT KENTÄLLÄ
+    // =========================================================================
+    function getPointerPercent(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100)),
+        y: Math.max(2, Math.min(98, ((clientY - rect.top) / rect.height) * 100))
+      };
+    }
+
+    function findHitItem(px, py) {
+      const step = getCurrentStep();
+      for (let i = step.items.length - 1; i >= 0; i--) {
+        const it = step.items[i];
+        if (Math.hypot(it.x - px, it.y - py) < 4.5) {
+          return it;
+        }
+      }
+      return null;
+    }
+
+    function findHitArrow(px, py) {
+      const step = getCurrentStep();
+      for (let i = step.arrows.length - 1; i >= 0; i--) {
+        const ar = step.arrows[i];
+        const midX = (ar.x1 + ar.x2) / 2;
+        const midY = (ar.y1 + ar.y2) / 2;
+        if (Math.hypot(midX - px, midY - py) < 4.5 || Math.hypot(ar.x2 - px, ar.y2 - py) < 4) {
+          return ar;
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener('mousedown', handlePointerDown);
+    canvas.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); handlePointerDown(e); }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); handlePointerMove(e); }, { passive: false });
+    window.addEventListener('touchend', handlePointerUp);
+
+    function handlePointerDown(evt) {
+      if (isPlaying) stopAnimation();
+      const pos = getPointerPercent(evt);
+      const step = getCurrentStep();
+
+      // Tarkistetaan ensin osuiko käyttäjä valitun kohteen 360° kääntökahvaan
+      if (selectedItemId) {
+        const selItem = step.items.find(i => i.id === selectedItemId);
+        if (selItem) {
+          const w = canvas.width / (window.devicePixelRatio || 1);
+          const h = canvas.height / (window.devicePixelRatio || 1);
+          const ix = (selItem.x / 100) * w;
+          const iy = (selItem.y / 100) * h;
+          const rotRad = ((selItem.rot || 0) * Math.PI) / 180;
+          const hx = ix + Math.sin(rotRad) * 34;
+          const hy = iy - Math.cos(rotRad) * 34;
+          const px = (pos.x / 100) * w;
+          const py = (pos.y / 100) * h;
+          if (Math.hypot(px - hx, py - hy) <= 14) {
+            isRotatingHandle = true;
+            return;
+          }
+        }
+      }
+
+      // Toimintonuolen tai katkoviivan piirto
+      if (activeTool.startsWith('action_') || activeTool === 'dashed_line') {
+        isDrawingArrow = true;
+        arrowDraft = {
+          id: 'ar_' + Date.now(),
+          type: activeTool,
+          x1: pos.x,
+          y1: pos.y,
+          x2: pos.x,
+          y2: pos.y
+        };
+        selectedItemId = null;
+        selectedArrowId = null;
+        updateSelectedTextEditorUI();
+        drawPitch();
+        return;
+      }
+
+      // Valitse & raahaa
+      if (activeTool === 'select') {
+        const hitItem = findHitItem(pos.x, pos.y);
+        if (hitItem) {
+          selectedItemId = hitItem.id;
+          selectedArrowId = null;
+          isDragging = true;
+          dragOffset = { x: pos.x - hitItem.x, y: pos.y - hitItem.y };
+          updateSelectedTextEditorUI();
+          drawPitch();
+          return;
+        }
+        const hitArrow = findHitArrow(pos.x, pos.y);
+        if (hitArrow) {
+          selectedArrowId = hitArrow.id;
+          selectedItemId = null;
+          updateSelectedTextEditorUI();
+          drawPitch();
+          return;
+        }
+        selectedItemId = null;
+        selectedArrowId = null;
+        updateSelectedTextEditorUI();
+        drawPitch();
+        return;
+      }
+
+      // Lisää uusi kohde kentälle (rajattomasti!)
+      const defaultLabels = {
+        attacker: 'H',
+        defender: 'P',
+        joker: 'J',
+        coach: 'V',
+        gk: 'MV',
+        text_box: 'Alue A'
+      };
+      const newItem = {
+        id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        type: activeTool,
+        x: pos.x,
+        y: pos.y,
+        rot: activeTool === 'goal_5x2' ? 90 : 0,
+        label: defaultLabels[activeTool] || ''
+      };
+      step.items.push(newItem);
+      selectedItemId = newItem.id;
+      selectedArrowId = null;
+      updateSelectedTextEditorUI();
+      saveCurrentState(false);
+      drawPitch();
+      if (activeTool === 'goal_5x2' || activeTool === 'goal_mini') {
+        showToast('Vinkki: Voit kääntää valittua maalia 360° nuolinäppäimillä (← / →) tai kääntökahvasta!');
+      } else if (activeTool === 'text_box') {
+        const txtInput = document.getElementById('selected-text-input');
+        if (txtInput) {
+          txtInput.focus();
+          txtInput.select();
+        }
+      }
+    }
+
+    function handlePointerMove(evt) {
+      if (isRotatingHandle && selectedItemId) {
+        const pos = getPointerPercent(evt);
+        const step = getCurrentStep();
+        const item = step.items.find(i => i.id === selectedItemId);
+        if (item) {
+          const w = canvas.width / (window.devicePixelRatio || 1);
+          const h = canvas.height / (window.devicePixelRatio || 1);
+          const dx = ((pos.x - item.x) / 100) * w;
+          const dy = ((pos.y - item.y) / 100) * h;
+          const angleDeg = (Math.atan2(dx, -dy) * 180) / Math.PI;
+          item.rot = Math.round((angleDeg + 360) % 360);
+          drawPitch();
+        }
+        return;
+      }
+      if (isDragging && selectedItemId) {
+        const pos = getPointerPercent(evt);
+        const step = getCurrentStep();
+        const item = step.items.find(i => i.id === selectedItemId);
+        if (item) {
+          item.x = Math.max(2, Math.min(98, pos.x - dragOffset.x));
+          item.y = Math.max(2, Math.min(98, pos.y - dragOffset.y));
+          drawPitch();
+        }
+      } else if (isDrawingArrow && arrowDraft) {
+        const pos = getPointerPercent(evt);
+        arrowDraft.x2 = pos.x;
+        arrowDraft.y2 = pos.y;
+        drawPitch();
+      }
+    }
+
+    function handlePointerUp() {
+      if (isRotatingHandle) {
+        isRotatingHandle = false;
+        saveCurrentState(false);
+      }
+      if (isDragging) {
+        isDragging = false;
+        saveCurrentState(false);
+      }
+      if (isDrawingArrow && arrowDraft) {
+        isDrawingArrow = false;
+        if (Math.hypot(arrowDraft.x2 - arrowDraft.x1, arrowDraft.y2 - arrowDraft.y1) > 2) {
+          const step = getCurrentStep();
+          step.arrows.push(arrowDraft);
+          selectedArrowId = arrowDraft.id;
+          saveCurrentState(false);
+        }
+        arrowDraft = null;
+        drawPitch();
+      }
+    }
+
+    // =========================================================================
+    // 7. ANIMAATION OHJAUS (HIDAS / NORMAALI / NOPEA, ILMAN NUOLIA)
+    // =========================================================================
+    function setAnimSpeed(mode) {
+      animSpeedMode = mode;
+      ['slow', 'normal', 'fast'].forEach(m => {
+        const btn = document.getElementById('speed-' + m);
+        if (m === mode) {
+          btn.className = 'speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-zinc-950 transition';
+        } else {
+          btn.className = 'speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
+        }
+      });
+    }
+
+    function toggleAnimation() {
+      if (isPlaying) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    }
+
+    function startAnimation() {
+      const drill = getActiveDrill();
+      if (!drill.steps || drill.steps.length < 2) {
+        showToast('Lisää vähintään 2 vaihetta ("+ Uusi vaihe") ja siirrä pelaajia nähdäksesi animaation!', true);
+        return;
+      }
+      isPlaying = true;
+      animStartTime = null;
+      document.getElementById('play-icon').textContent = '⏸';
+      document.getElementById('play-label').textContent = 'Pysäytä';
+      document.getElementById('anim-status-pill').classList.remove('hidden');
+      renderStepTabs();
+      animFrameId = requestAnimationFrame(animationLoop);
+    }
+
+    function stopAnimation() {
+      isPlaying = false;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+      animProgress = 0;
+      document.getElementById('play-icon').textContent = '▶';
+      document.getElementById('play-label').textContent = 'Toista animaatio';
+      document.getElementById('anim-status-pill').classList.add('hidden');
+      renderStepTabs();
+      drawPitch();
+    }
+
+    function animationLoop(timestamp) {
+      if (!isPlaying) return;
+      if (!animStartTime) animStartTime = timestamp;
+
+      const drill = getActiveDrill();
+      const totalSegments = drill.steps.length - 1;
+      const segDuration = SPEED_DURATIONS_MS[animSpeedMode] || 1600;
+      const totalDuration = totalSegments * segDuration;
+      const pauseAtEnd = 900;
+
+      const elapsed = (timestamp - animStartTime) % (totalDuration + pauseAtEnd);
+      if (elapsed <= totalDuration) {
+        animProgress = (elapsed / totalDuration) * totalSegments;
+      } else {
+        animProgress = totalSegments;
+      }
+
+      const activeSeg = Math.min(totalSegments, Math.floor(animProgress) + 1);
+      document.getElementById('anim-step-indicator').textContent = `Vaihe ${activeSeg} → ${Math.min(drill.steps.length, activeSeg + 1)}`;
+
+      drawPitch();
+      animFrameId = requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================================
+    // 8. KANSIOT, KOPIOINTI, KAIKKI HARJOITTEET & UUSI HARJOITE
+    // =========================================================================
+    function createNewBlankDrill() {
+      stopAnimation();
+      const drill = getActiveDrill();
+      const newDrill = {
+        id: 'drill_' + Date.now(),
+        folderId: drill ? drill.folderId : appState.folders[0].id,
+        title: 'Uusi oma harjoite',
+        author: 'SJK-j Valmentaja',
+        ageGroup: 'P2016 / T2014',
+        pitchType: 'green_full',
+        duration: '15 min',
+        players: '8 pelaajaa',
+        dimensions: '25 x 20 m',
+        goals: '2 maalia',
+        description: 'Kuvaa harjoitteen kulku ja säännöt tähän...',
+        coachingPoints: '• Valmennuspointti 1\n• Valmennuspointti 2',
+        steps: [
+          {
+            id: 's1',
+            note: 'Vaihe 1: Lähtöasetelma',
+            items: [
+              { id: 'g1', type: 'goal_5x2', x: 92, y: 50, rot: 90 },
+              { id: 'gk1', type: 'gk', x: 87, y: 50, label: 'MV' },
+              { id: 'a1', type: 'attacker', x: 30, y: 50, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 33, y: 50 }
+            ],
+            arrows: []
+          }
+        ]
+      };
+      appState.drills.unshift(newDrill);
+      appState.activeDrillId = newDrill.id;
+      currentStepIndex = 0;
+      saveCurrentState(false);
+      renderAll();
+      showToast('Uusi tyhjä harjoite luotu! Lisää pelaajat ja vaiheet kentälle.');
+    }
+
+    function openAllDrillsModal() {
+      const filterSelect = document.getElementById('all-drills-folder-filter');
+      filterSelect.innerHTML = `<option value="ALL">Kaikki kansiot (${appState.drills.length})</option>` +
+        appState.folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+      renderAllDrillsGrid();
+      document.getElementById('modal-all-drills').classList.remove('hidden');
+    }
+
+    function renderAllDrillsGrid() {
+      const query = (document.getElementById('all-drills-search').value || '').trim().toLowerCase();
+      const folderFilter = document.getElementById('all-drills-folder-filter').value;
+      const grid = document.getElementById('all-drills-grid');
+
+      const filtered = appState.drills.filter(d => {
+        const matchFolder = folderFilter === 'ALL' || d.folderId === folderFilter;
+        const matchText = !query ||
+          d.title.toLowerCase().includes(query) ||
+          (d.description || '').toLowerCase().includes(query) ||
+          (d.ageGroup || '').toLowerCase().includes(query);
+        return matchFolder && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-zinc-400">Ei hakuehtoja vastaavia harjoitteita.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => {
+        const f = appState.folders.find(fl => fl.id === d.folderId);
+        return `
+          <div class="bg-zinc-950 border border-zinc-800 hover:border-amber-500/50 rounded-2xl p-3.5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[10px] font-bold text-amber-400 mb-1">
+                <span class="truncate">${escapeHtml(f ? f.name : 'Harjoitepankki')}</span>
+                <span class="px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-300 shrink-0">${d.steps?.length || 1} vaihetta</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-white mb-1">${escapeHtml(d.title)}</h4>
+              <p class="text-[11px] text-zinc-400 line-clamp-2">${escapeHtml(d.description || '')}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-zinc-900">
+              <button onclick="selectDrill('${d.id}'); closeModal('modal-all-drills');" class="flex-1 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition">
+                Avaa kentälle
+              </button>
+              <button onclick="selectDrill('${d.id}'); closeModal('modal-all-drills'); openCopyMoveModal();" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs font-semibold transition" title="Kopioi omaan kansioon">
+                📋 Kopioi
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCopyMoveModal() {
+      const drill = getActiveDrill();
+      const select = document.getElementById('target-folder-select');
+      select.innerHTML = appState.folders.map(f =>
+        `<option value="${f.id}" ${f.id === drill.folderId ? 'selected' : ''}>${escapeHtml(f.name)}</option>`
+      ).join('');
+      document.getElementById('copy-drill-new-name').value = drill.title + ' (Kopio)';
+      document.getElementById('modal-copy-move').classList.remove('hidden');
+    }
+
+    function executeCopyDrill() {
+      const drill = getActiveDrill();
+      const targetFolderId = document.getElementById('target-folder-select').value;
+      const newTitle = document.getElementById('copy-drill-new-name').value.trim() || (drill.title + ' (Kopio)');
+
+      const copy = JSON.parse(JSON.stringify(drill));
+      copy.id = 'copy_' + Date.now();
+      copy.folderId = targetFolderId;
+      copy.title = newTitle;
+
+      appState.drills.unshift(copy);
+      appState.activeDrillId = copy.id;
+      appState.expandedFolders[targetFolderId] = true;
+      currentStepIndex = 0;
+
+      saveCurrentState(false);
+      closeModal('modal-copy-move');
+      renderAll();
+      const folder = appState.folders.find(f => f.id === targetFolderId);
+      showToast(`Kopioitu kansioon "${folder?.name}"!`);
+    }
+
+    function executeMoveDrill() {
+      const drill = getActiveDrill();
+      const targetFolderId = document.getElementById('target-folder-select').value;
+      const newTitle = document.getElementById('copy-drill-new-name').value.trim();
+
+      drill.folderId = targetFolderId;
+      if (newTitle && !newTitle.endsWith('(Kopio)')) {
+        drill.title = newTitle;
+      }
+      appState.expandedFolders[targetFolderId] = true;
+
+      saveCurrentState(false);
+      closeModal('modal-copy-move');
+      renderAll();
+      showToast('Harjoite siirretty valittuun kansioon.');
+    }
+
+    function openNewFolderModal() {
+      const parentSel = document.getElementById('new-folder-parent');
+      parentSel.innerHTML = `<option value="">-- Päätaso (Uusi ikäluokka / pääkansio) --</option>` +
+        appState.folders.filter(f => !f.parentId).map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+      document.getElementById('new-folder-name').value = '';
+      document.getElementById('modal-new-folder').classList.remove('hidden');
+    }
+
+    function confirmCreateFolder() {
+      const name = document.getElementById('new-folder-name').value.trim();
+      const parentId = document.getElementById('new-folder-parent').value || null;
+      if (!name) {
+        showToast('Anna kansiolle nimi (esim. P2016 tai T2014).', true);
+        return;
+      }
+      const newFolder = {
+        id: 'folder_' + Date.now(),
+        name,
+        parentId,
+        isSystem: false
+      };
+      appState.folders.push(newFolder);
+      appState.expandedFolders[newFolder.id] = true;
+      if (parentId) appState.expandedFolders[parentId] = true;
+
+      saveCurrentState(false);
+      closeModal('modal-new-folder');
+      renderSidebar();
+      showToast(`Kansio "${name}" luotu!`);
+    }
+
+    function openEditFolderModal(folderId) {
+      const folder = appState.folders.find(f => f.id === folderId);
+      if (!folder) return;
+      document.getElementById('edit-folder-id').value = folder.id;
+      document.getElementById('edit-folder-name').value = folder.name;
+      document.getElementById('modal-edit-folder').classList.remove('hidden');
+    }
+
+    function confirmRenameFolder() {
+      const id = document.getElementById('edit-folder-id').value;
+      const newName = document.getElementById('edit-folder-name').value.trim();
+      if (!newName) {
+        showToast('Anna kansiolle nimi.', true);
+        return;
+      }
+      const folder = appState.folders.find(f => f.id === id);
+      if (folder) {
+        folder.name = newName;
+        saveCurrentState(false);
+        renderAll();
+        showToast(`Kansion nimeksi päivitetty "${newName}".`);
+      }
+      closeModal('modal-edit-folder');
+    }
+
+    function confirmDeleteFolder() {
+      const id = document.getElementById('edit-folder-id').value;
+      if (appState.folders.length <= 1) {
+        showToast('Viimeistä jäljellä olevaa kansiota ei voi poistaa.', true);
+        return;
+      }
+      const fallbackFolder = appState.folders.find(f => f.id !== id);
+      appState.drills.forEach(d => {
+        if (d.folderId === id) d.folderId = fallbackFolder.id;
+      });
+      appState.folders.forEach(f => {
+        if (f.parentId === id) f.parentId = null;
+      });
+      appState.folders = appState.folders.filter(f => f.id !== id);
+      saveCurrentState(false);
+      closeModal('modal-edit-folder');
+      renderAll();
+      showToast(`Kansio poistettu (harjoitteet siirretty kansioon "${fallbackFolder.name}").`);
+    }
+
+    function requestDeleteActiveDrill() {
+      const drill = getActiveDrill();
+      if (!drill) return;
+      if (appState.drills.length <= 1) {
+        showToast('Pankissa täytyy olla vähintään yksi harjoite.', true);
+        return;
+      }
+      document.getElementById('delete-drill-name-label').textContent = drill.title;
+      document.getElementById('modal-delete-drill').classList.remove('hidden');
+    }
+
+    function confirmDeleteActiveDrill() {
+      const drill = getActiveDrill();
+      if (!drill || appState.drills.length <= 1) return;
+      stopAnimation();
+      appState.drills = appState.drills.filter(d => d.id !== drill.id);
+      appState.activeDrillId = appState.drills[0].id;
+      currentStepIndex = 0;
+      selectedItemId = null;
+      selectedArrowId = null;
+      saveCurrentState(false);
+      closeModal('modal-delete-drill');
+      renderAll();
+      showToast('Harjoite poistettu.');
+    }
+
+    // =========================================================================
+    // 9. JAKAMINEN VALMENTAJILLE & VARMUUSKOPIOINTI
+    // =========================================================================
+    function openShareModal() {
+      const drill = getActiveDrill();
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(drill))));
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#drill=${encoded}`;
+      document.getElementById('share-link-input').value = shareUrl;
+      document.getElementById('modal-share').classList.remove('hidden');
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById('share-link-input');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('Jakolinkki kopioitu leikepöydälle! Voit liittää sen viestiin.');
+    }
+
+    function downloadSingleDrillJson() {
+      const drill = getActiveDrill();
+      const blob = new Blob([JSON.stringify(drill, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${drill.title.replace(/[^a-z0-9äöå_-]/gi, '_')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAllData() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SJK_Coaching_Lab_Harjoitepankki.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Koko harjoitepankki viety JSON-tiedostoksi.');
+    }
+
+    function importJsonFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.title && Array.isArray(parsed.steps)) {
+            parsed.id = 'imp_' + Date.now();
+            parsed.folderId = appState.folders[0].id;
+            appState.drills.unshift(parsed);
+            appState.activeDrillId = parsed.id;
+            saveCurrentState(false);
+            renderAll();
+            showToast(`Harjoite "${parsed.title}" tuotu pankkiin!`);
+          } else if (Array.isArray(parsed.folders) && Array.isArray(parsed.drills)) {
+            appState = parsed;
+            saveCurrentState(false);
+            renderAll();
+            showToast('Harjoitepankki palautettu tiedostosta!');
+          } else {
+            showToast('Tuntematon JSON-tiedostomuoto.', true);
+          }
+        } catch (err) {
+          showToast('Tiedoston luku epäonnistui.', true);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // =========================================================================
+    // 10. TEKOÄLYAVUSTEINEN HARJOITUKSEN LUONTI (GEMINI API)
+    // =========================================================================
+    function openAiModal() {
+      document.getElementById('modal-ai').classList.remove('hidden');
+    }
+
+    function fillAiExample(num) {
+      const input = document.getElementById('ai-prompt-input');
+      if (num === 1) {
+        input.value = 'Luo P2016-ikäluokalle vauhdikas 1v1 haasto- ja maalintekoharjoite 20x15m kentälle. Pelaaja kuljettaa pujottelukeppien ohi, haastaa puolustajan ja laukoo 5x2 maaliin. Riistosta puolustaja pelaa pienmaaliin.';
+      } else {
+        input.value = 'Luo T2014-ikäluokalle 2v1 seinäsyöttö- ja murtautumisharjoite 25x20m kentälle. Peli lähtee jokerin syötöstä laitaan, hyökkääjät ohittavat puolustajan seinäsyötöllä ja viimeistelevät maaliin.';
+      }
+    }
+
+    async function generateDrillWithAI() {
+      const promptText = document.getElementById('ai-prompt-input').value.trim();
+      if (!promptText) {
+        showToast('Kirjoita ensin toive tai kuvaus harjoitteesta.', true);
+        return;
+      }
+
+      const loadingBox = document.getElementById('ai-loading-box');
+      const runBtn = document.getElementById('btn-run-ai');
+      loadingBox.classList.remove('hidden');
+      runBtn.disabled = true;
+
+      const systemPrompt = `Olet SJK-junioreiden huippuvalmentaja. Palauta VAIN puhdas JSON-objekti ilman markdown-koodilohkoja.
+Kentän koordinaatit ovat numeroita 0-100 (x: 10-90, y: 15-85).
+Sallitut item-tyypit: "attacker", "defender", "joker", "coach", "gk", "ball", "goal_5x2", "goal_mini", "cone", "pole", "text_box".
+Sallitut arrow-tyypit: "action_pass", "action_dribble", "action_run", "action_shot", "dashed_line".
+Rakenne:
+{
+  "title": "Harjoitteen nimi",
+  "ageGroup": "esim. P2016 / T2014",
+  "pitchType": "green_full",
+  "duration": "15 min",
+  "players": "6-8 pelaajaa",
+  "dimensions": "25 x 20 m",
+  "goals": "Normaali + pienmaalit",
+  "description": "Selkeä kuvaus",
+  "coachingPoints": "• Pointti 1\\n• Pointti 2",
+  "steps": [
+    {
+      "note": "Vaihe 1",
+      "items": [{"id":"a1","type":"attacker","x":30,"y":50,"label":"H1"},{"id":"b1","type":"ball","x":33,"y":50},{"id":"d1","type":"defender","x":58,"y":50,"label":"P1"},{"id":"gk1","type":"gk","x":86,"y":50,"label":"MV"},{"id":"g1","type":"goal_5x2","x":91,"y":50,"rot":90}],
+      "arrows": [{"type":"action_dribble","x1":33,"y1":50,"x2":50,"y2":50}]
+    },
+    {
+      "note": "Vaihe 2",
+      "items": [{"id":"a1","type":"attacker","x":65,"y":40,"label":"H1"},{"id":"b1","type":"ball","x":89,"y":48},{"id":"d1","type":"defender","x":56,"y":55,"label":"P1"},{"id":"gk1","type":"gk","x":86,"y":49,"label":"MV"},{"id":"g1","type":"goal_5x2","x":91,"y":50,"rot":90}],
+      "arrows": [{"type":"action_shot","x1":65,"y1":40,"x2":89,"y2":48}]
+    }
+  ]
+}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: 'application/json'
+        }
+      };
+
+      const apiKey = '';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      let generated = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+            if (rawText) {
+              generated = JSON.parse(rawText);
+              break;
+            }
+          }
+        } catch (err) {
+          // Vararakentaja
+        }
+        await new Promise(r => setTimeout(r, 800));
+      }
+
+      if (!generated || !Array.isArray(generated.steps) || generated.steps.length === 0) {
+        generated = buildSmartLocalDrillFromPrompt(promptText);
+      }
+
+      loadingBox.classList.add('hidden');
+      runBtn.disabled = false;
+
+      const allowedPitchTypes = ['green_full', 'half_vertical', 'full_vertical', 'zones_2', 'zones_3', 'box_m', 'lanes_2v1'];
+      const activeDrill = getActiveDrill();
+      const newDrill = {
+        id: 'ai_' + Date.now(),
+        folderId: activeDrill ? activeDrill.folderId : appState.folders[0].id,
+        title: generated.title || 'Uusi harjoite',
+        author: 'SJK-j Pelinrakentaja',
+        ageGroup: generated.ageGroup || 'P2016 / T2014',
+        pitchType: allowedPitchTypes.includes(generated.pitchType) ? generated.pitchType : 'green_full',
+        duration: generated.duration || '15 min',
+        players: generated.players || '6–8 pelaajaa',
+        dimensions: generated.dimensions || '25 x 20 m',
+        goals: generated.goals || 'Normaali + pienmaalit',
+        description: generated.description || promptText,
+        coachingPoints: generated.coachingPoints || '• Peliasento ja havainnointi\n• Rohkea aloite ja syötön laatu\n• Välitön reagointi tilanteenvaihtoon',
+        steps: generated.steps.map((st, idx) => ({
+          id: 'ai_step_' + idx,
+          note: st.note || `Vaihe ${idx + 1}`,
+          items: Array.isArray(st.items) ? st.items : [],
+          arrows: Array.isArray(st.arrows) ? st.arrows.map((ar, aIdx) => ({ ...ar, id: 'ai_ar_' + idx + '_' + aIdx })) : []
+        }))
+      };
+
+      appState.drills.unshift(newDrill);
+      appState.activeDrillId = newDrill.id;
+      currentStepIndex = 0;
+      saveCurrentState(false);
+      closeModal('modal-ai');
+      renderAll();
+      showToast('Harjoite ja vaiheittainen animaatio luotu kentälle!');
+    }
+
+    function buildSmartLocalDrillFromPrompt(promptText) {
+      const lower = promptText.toLowerCase();
+      const is2v1 = lower.includes('2v1') || lower.includes('2vs1') || lower.includes('seinä');
+      const is2v2 = lower.includes('2v2') || lower.includes('2vs2');
+      const ageMatch = promptText.match(/(P20\d{2}|T20\d{2}|U\d{1,2})/i);
+      const dimMatch = promptText.match(/(\d{2}\s*[xX×]\s*\d{2}\s*m?)/);
+
+      const title = promptText.length > 48 ? promptText.slice(0, 48).trim() + '...' : promptText;
+
+      if (is2v1 || is2v2) {
+        return {
+          title,
+          ageGroup: ageMatch ? ageMatch[0].toUpperCase() : 'P2016 / T2014',
+          pitchType: 'green_full',
+          duration: '15 min',
+          players: is2v2 ? '8–10 pelaajaa' : '6–8 pelaajaa',
+          dimensions: dimMatch ? dimMatch[0] : '25 x 20 m',
+          goals: '5x2 maali + 2 pienmaalia',
+          description: promptText,
+          coachingPoints: '• 1. Hyökkääjä: Vastustajan houkuttelu ja oikea-aikainen syöttö\n• 2. Hyökkääjä: Syöttölinjan avaaminen tyhjään tilaan\n• Tilanteenvaihto: Välitön prässi pallonmenetyksestä',
+          steps: [
+            {
+              note: 'Vaihe 1: Syöttö laitaan ja hyökkäyksen käynnistys',
+              items: [
+                { id: 'j1', type: 'coach', x: 18, y: 50, label: 'V' },
+                { id: 'b1', type: 'ball', x: 22, y: 50 },
+                { id: 'a1', type: 'attacker', x: 35, y: 72, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 38, y: 32, label: 'H2' },
+                { id: 'd1', type: 'defender', x: 56, y: 50, label: 'P1' },
+                { id: 'gk1', type: 'gk', x: 86, y: 50, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+                { id: 'gm1', type: 'goal_mini', x: 14, y: 22, rot: 270 },
+                { id: 'gm2', type: 'goal_mini', x: 14, y: 78, rot: 270 }
+              ],
+              arrows: [
+                { type: 'action_pass', x1: 22, y1: 50, x2: 35, y2: 70 },
+                { type: 'action_run', x1: 38, y1: 32, x2: 54, y2: 30 }
+              ]
+            },
+            {
+              note: 'Vaihe 2: Seinäsyöttö puolustajan ohi ja maalinteko',
+              items: [
+                { id: 'j1', type: 'coach', x: 18, y: 50, label: 'V' },
+                { id: 'b1', type: 'ball', x: 90, y: 48 },
+                { id: 'a1', type: 'attacker', x: 56, y: 66, label: 'H1' },
+                { id: 'a2', type: 'attacker', x: 68, y: 34, label: 'H2' },
+                { id: 'd1', type: 'defender', x: 60, y: 54, label: 'P1' },
+                { id: 'gk1', type: 'gk', x: 86, y: 49, label: 'MV' },
+                { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+                { id: 'gm1', type: 'goal_mini', x: 14, y: 22, rot: 270 },
+                { id: 'gm2', type: 'goal_mini', x: 14, y: 78, rot: 270 }
+              ],
+              arrows: [
+                { type: 'action_pass', x1: 56, y1: 66, x2: 68, y2: 34 },
+                { type: 'action_shot', x1: 68, y1: 34, x2: 90, y2: 48 }
+              ]
+            }
+          ]
+        };
+      }
+
+      return {
+        title,
+        ageGroup: ageMatch ? ageMatch[0].toUpperCase() : 'P2016 / T2014',
+        pitchType: 'green_full',
+        duration: '15 min',
+        players: '6–8 pelaajaa',
+        dimensions: dimMatch ? dimMatch[0] : '20 x 15 m',
+        goals: '5x2 maali + 2 pienmaalia',
+        description: promptText,
+        coachingPoints: '• Rohkea haastaminen ja rytminvaihdos\n• Katse ylhäällä kuljetuksen aikana\n• Laadukas viimeistely maaliin',
+        steps: [
+          {
+            note: 'Vaihe 1: Kuljetus portin läpi ja puolustajan haastaminen',
+            items: [
+              { id: 'a1', type: 'attacker', x: 22, y: 50, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 25, y: 50 },
+              { id: 'p1', type: 'pole', x: 38, y: 40 },
+              { id: 'p2', type: 'pole', x: 38, y: 60 },
+              { id: 'd1', type: 'defender', x: 58, y: 50, label: 'P1' },
+              { id: 'gk1', type: 'gk', x: 86, y: 50, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+              { id: 'gm1', type: 'goal_mini', x: 14, y: 24, rot: 270 },
+              { id: 'gm2', type: 'goal_mini', x: 14, y: 76, rot: 270 }
+            ],
+            arrows: [
+              { type: 'action_dribble', x1: 25, y1: 50, x2: 48, y2: 50 }
+            ]
+          },
+          {
+            note: 'Vaihe 2: Harhautus tyhjään tilaan ja laukaus maaliin',
+            items: [
+              { id: 'a1', type: 'attacker', x: 66, y: 36, label: 'H1' },
+              { id: 'b1', type: 'ball', x: 90, y: 48 },
+              { id: 'p1', type: 'pole', x: 38, y: 40 },
+              { id: 'p2', type: 'pole', x: 38, y: 60 },
+              { id: 'd1', type: 'defender', x: 56, y: 56, label: 'P1' },
+              { id: 'gk1', type: 'gk', x: 86, y: 49, label: 'MV' },
+              { id: 'g1', type: 'goal_5x2', x: 91, y: 50, rot: 90 },
+              { id: 'gm1', type: 'goal_mini', x: 14, y: 24, rot: 270 },
+              { id: 'gm2', type: 'goal_mini', x: 14, y: 76, rot: 270 }
+            ],
+            arrows: [
+              { type: 'action_dribble', x1: 48, y1: 50, x2: 66, y2: 36 },
+              { type: 'action_shot', x1: 66, y1: 36, x2: 90, y2: 48 }
+            ]
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 11. APUFUNKTIOT (MODAALIT, TOAST, XSS-SUOJAUS)
+    // =========================================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(message, isWarning = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl border transition-all duration-300 ${
+        isWarning
+          ? 'bg-red-950/95 border-red-500/50 text-red-200'
+          : 'bg-zinc-900/95 border-amber-500/50 text-amber-300'
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Alustus sivun latautuessa
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      setTimeout(resizeCanvas, 50);
+    });
+  </script>
+</body>
+</html>
